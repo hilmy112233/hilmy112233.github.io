@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Filtering the Slosh: High-Precision Motorcycle Fuel Telemetry on ESP32 — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="Engineering an end-to-end IoT telemetry system replacing imprecise analog fuel gauges on carbureted motorcycles with a 3-tier digital filtering pipeline, 16-bit ADC, GPS distance tracking, and MQTT TLS telemetry to Django & PostgreSQL.">
-<meta property="og:title" content="Filtering the Slosh: High-Precision Motorcycle Fuel Telemetry on ESP32 — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="Engineering an end-to-end IoT telemetry system replacing imprecise analog fuel gauges on carbureted motorcycles with a 3-tier digital filtering pipeline, 16-bit ADC, GPS distance tracking, and MQTT TLS telemetry to Django & PostgreSQL.">
+<title>Menyaring Sloshing: Telemetri BBM Motor Presisi Tinggi di ESP32 — Hilmy Abdurrahman Darmawan</title>
+<meta name="description" content="Membangun sistem telemetri IoT end-to-end yang menggantikan pengukur BBM analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital 3 tahap, ADC 16-bit, pelacakan jarak GPS, dan telemetri MQTT TLS ke Django & PostgreSQL.">
+<meta property="og:title" content="Menyaring Sloshing: Telemetri BBM Motor Presisi Tinggi di ESP32 — Hilmy Abdurrahman Darmawan">
+<meta property="og:description" content="Membangun sistem telemetri IoT end-to-end yang menggantikan pengukur BBM analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital 3 tahap, ADC 16-bit, pelacakan jarak GPS, dan telemetri MQTT TLS ke Django & PostgreSQL.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -53,94 +53,94 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <meta property="og:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — IoT and embedded engineer, mobile developer, certified system analyst">
+<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — insinyur IoT dan embedded, pengembang mobile, system analyst bersertifikat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Filtering the Slosh: High-Precision Motorcycle Fuel Telemetry on ESP32 — Hilmy Abdurrahman Darmawan">
+<meta name="twitter:title" content="Menyaring Sloshing: Telemetri BBM Motor Presisi Tinggi di ESP32 — Hilmy Abdurrahman Darmawan">
 <meta name="twitter:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/og-card.png">
 </head><body>
 <div class="bar"><header class="site"><a class="nm" href="../../index.html">Hilmy Abdurrahman Darmawan</a>
-<nav><a href="../../projects.html">← All projects</a><a href="../../index.html#work">Journey</a><a href="../../index.html#contact">Contact</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>CV</a></nav></header></div>
+<nav><a href="../../projects.html">← Semua proyek</a><a href="../../index.html#work">Perjalanan</a><a href="../../index.html#contact">Kontak</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>CV</a></nav></header></div>
 <div class="masthead">
-<p class="eyebrow">Capstone Project · S1 Teknik Informatika UNIKOM</p>
-<h1 class="title">Filtering the Slosh: High-Precision Motorcycle Fuel Telemetry on ESP32</h1>
-<p class="deck">Replacing imprecise analog float gauges on carbureted motorcycles with a multi-stage digital filtering pipeline, 16-bit external ADC, GPS distance tracking, and MQTT TLS cloud telemetry.</p>
+<p class="eyebrow">Proyek Capstone · S1 Teknik Informatika UNIKOM</p>
+<h1 class="title">Menyaring Sloshing: Telemetri BBM Motor Presisi Tinggi di ESP32</h1>
+<p class="deck">Menggantikan pengukur pelampung analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital bertingkat, ADC eksternal 16-bit, pelacakan jarak GPS, dan telemetri cloud MQTT TLS.</p>
 </div>
 <div class="summary"><div class="box">
-<div><b>Problem</b><p>Carbureted motorcycles rely on crude analog resistive float gauges. Engine vibrations and fluid sloshing during urban riding cause needle flutter and reading errors, making accurate consumption (km/L) and exact fuel volume impossible to know.</p></div>
-<div><b>What I built</b><p>An end-to-end telemetry system powered by an ESP32 microcontroller, 16-bit ADC (ADS1115), and NEO-6M GPS. Designed a 3-tier digital filtering pipeline (7-sample Median Filter + Exponential Moving Average + Hysteresis) streaming at 1 Hz via MQTT TLS to a Django & PostgreSQL analytics dashboard.</p></div>
-<div><b>Result</b><p>Stable, accurate fuel tracking down to decimal liters under real riding conditions. Completely eliminated sloshing noise spikes and produced verifiable fuel economy metrics (km/L) across urban commute test routes.</p></div>
+<div><b>Masalahnya</b><p>Motor karburator bergantung pada pengukur pelampung resistif analog yang kasar. Getaran mesin dan sloshing bahan bakar saat berkendara di perkotaan membuat jarum bergetar dan pembacaan meleset, sehingga konsumsi BBM (km/L) yang akurat dan volume bahan bakar yang tepat mustahil diketahui.</p></div>
+<div><b>Yang saya kerjakan</b><p>Sistem telemetri end-to-end bertenaga mikrokontroler ESP32, ADC 16-bit (ADS1115), dan NEO-6M GPS. Merancang pipeline penyaringan digital 3 tahap (Median Filter 7 sampel + Exponential Moving Average + Hysteresis) yang mengalirkan data pada 1 Hz lewat MQTT TLS ke dashboard analitik Django & PostgreSQL.</p></div>
+<div><b>Hasilnya</b><p>Pelacakan BBM yang stabil dan akurat sampai satuan liter desimal dalam kondisi berkendara nyata. Sepenuhnya menghilangkan lonjakan noise sloshing dan menghasilkan metrik efisiensi BBM (km/L) yang bisa diverifikasi di sepanjang rute uji perjalanan perkotaan.</p></div>
 </div></div>
 <article>
 <hr />
-<h2>Background</h2>
-<p>Millions of daily commuters in Indonesia rely on carbureted motorcycles. Unlike modern electronic fuel injection (EFI) engines equipped with Engine Control Units (ECUs) and manifold pressure sensors, older motorcycles rely on a mechanical potentiometer connected to a copper float arm inside the petrol tank.</p>
-<p>This setup has two notorious flaws:</p>
+<h2>Latar Belakang</h2>
+<p>Jutaan penglaju harian di Indonesia bergantung pada motor karburator. Berbeda dengan mesin electronic fuel injection (EFI) modern yang dilengkapi Engine Control Unit (ECU) dan sensor tekanan manifold, motor lama mengandalkan potensiometer mekanis yang terhubung ke lengan pelampung tembaga di dalam tangki bensin.</p>
+<p>Konfigurasi ini punya dua cacat yang terkenal:</p>
 <ol>
-<li><strong>Analog Imprecision:</strong> The dashboard gauge only indicates fuel level with a coarse bimetallic needle or segmented LED bar, offering no quantitative volume in liters.</li>
-<li><strong>Fluid Dynamics & Sloshing:</strong> Every throttle twist, brake press, speed bump, and lean angle violently tosses fuel inside the tank. The float arm bobs erratically, and ignition vibration injects high-frequency electrical noise directly into the analog signal line.</li>
+<li><strong>Ketidakpresisian Analog:</strong> Pengukur di dashboard hanya menunjukkan level BBM lewat jarum bimetalik kasar atau bar LED tersegmentasi, tanpa memberi volume kuantitatif dalam liter.</li>
+<li><strong>Dinamika Fluida & Sloshing:</strong> Setiap putaran gas, tarikan rem, polisi tidur, dan sudut kemiringan melempar bahan bakar di dalam tangki dengan keras. Lengan pelampung bergoyang tak beraturan, dan getaran pengapian menyuntikkan noise listrik frekuensi tinggi langsung ke jalur sinyal analog.</li>
 </ol>
-<p>When I set out to build my undergraduate Capstone project at Universitas Komputer Indonesia (UNIKOM), my goal was clear: <strong>Can an affordable IoT system sit on a motorcycle, filter out mechanical and electrical disturbances, calculate real-time fuel efficiency (km/L), and publish authenticated telemetry securely to the cloud?</strong></p>
+<p>Ketika saya mulai mengerjakan proyek Capstone S1 saya di Universitas Komputer Indonesia (UNIKOM), tujuannya jelas: <strong>Bisakah sistem IoT yang terjangkau dipasang di motor, menyaring gangguan mekanis dan elektris, menghitung efisiensi BBM real-time (km/L), dan mengirim telemetri terautentikasi ke cloud dengan aman?</strong></p>
 
-<h2>My Role</h2>
+<h2>Peran Saya</h2>
 <ul>
-<li><strong>Hilmy Abdurrahman Darmawan</strong> — Full-Stack Hardware & Software Engineer (Solo Capstone Project)</li>
-<li><strong>Affiliation:</strong> Universitas Komputer Indonesia (UNIKOM), Program Studi Teknik Informatika (2025 – 2026)</li>
+<li><strong>Hilmy Abdurrahman Darmawan</strong> — Insinyur Hardware & Software Full-Stack (Proyek Capstone Solo)</li>
+<li><strong>Afiliasi:</strong> Universitas Komputer Indonesia (UNIKOM), Program Studi Teknik Informatika (2025 – 2026)</li>
 </ul>
-<p>I engineered the entire pipeline from scratch: schematic design, voltage divider calibration, custom C++ firmware on PlatformIO, multi-stage signal processing algorithms, TLS cryptographic keys, Django backend architecture, and PostgreSQL time-series modeling.</p>
+<p>Saya membangun seluruh pipeline dari nol: desain skematik, kalibrasi pembagi tegangan, firmware C++ kustom di PlatformIO, algoritma pemrosesan sinyal bertingkat, kunci kriptografi TLS, arsitektur backend Django, dan pemodelan time-series PostgreSQL.</p>
 
-<h2>Hardware Architecture & High-Resolution Sensing</h2>
-<p>The standard ESP32 integrated ADC is notoriously non-linear and suffers from significant internal electrical noise, especially when Wi-Fi and Bluetooth radios are transmitting. Relying on the ESP32's internal 12-bit ADC for a fluctuating 0–5V float arm sensor would yield unpredictable readings.</p>
-<p>To overcome this, I designed a dedicated signal acquisition frontend:</p>
+<h2>Arsitektur Hardware & Penginderaan Resolusi Tinggi</h2>
+<p>ADC internal ESP32 standar terkenal non-linear dan menderita noise elektris internal yang signifikan, terutama saat radio Wi-Fi dan Bluetooth sedang memancar. Mengandalkan ADC 12-bit internal ESP32 untuk sensor lengan pelampung 0–5V yang berfluktuasi akan menghasilkan pembacaan yang tak terduga.</p>
+<p>Untuk mengatasinya, saya merancang frontend akuisisi sinyal khusus:</p>
 <figure>
-<img src="fuel-1-architecture.svg" alt="System architecture: resistive float arm feeding a 16-bit ADS1115 ADC over I2C to the ESP32, alongside a NEO-6M GPS and a 12.6-14.4 V to 5 V power frontend; then the three-stage filter, MQTT over TLS, and a Django plus PostgreSQL backend." width="880" height="566" loading="lazy" decoding="async">
-<figcaption>End-to-end signal path. Sensing, filtering and payload assembly all run on the ESP32 — only transport and storage leave the motorcycle.</figcaption>
+<img src="fuel-1-architecture.svg" alt="Arsitektur sistem: lengan pelampung resistif mengirim ke ADC ADS1115 16-bit lewat I2C ke ESP32, bersama GPS NEO-6M dan frontend daya 12.6-14.4 V ke 5 V; lalu filter tiga tahap, MQTT over TLS, dan backend Django plus PostgreSQL." width="880" height="566" loading="lazy" decoding="async">
+<figcaption>Jalur sinyal end-to-end. Penginderaan, penyaringan, dan penyusunan payload semuanya berjalan di ESP32 — hanya transportasi dan penyimpanan yang meninggalkan motor.</figcaption>
 </figure>
 <ul>
-<li><strong>External 16-bit ADC (ADS1115):</strong> Communicates with the ESP32 over I²C. Configured with a programmable gain amplifier (PGA) to map the conditioned float voltage across 65,536 quantization steps, guaranteeing microvolt-level resolution.</li>
-<li><strong>NEO-6M GPS Module:</strong> Interfaced over hardware UART. Calculates real-time motorcycle velocity and computes accumulated geodesic distance using the <strong>Haversine Formula</strong> between successive GPS coordinate fixes.</li>
-<li><strong>Power Conditioning:</strong> Step-down DC-DC buck converter stepping motorcycle battery voltage (12.6V–14.4V charging state) down to a stable 5V rail with reverse polarity protection and filtering capacitors.</li>
+<li><strong>ADC eksternal 16-bit (ADS1115):</strong> Berkomunikasi dengan ESP32 lewat I²C. Dikonfigurasi dengan programmable gain amplifier (PGA) untuk memetakan tegangan pelampung yang sudah dikondisikan ke 65.536 langkah kuantisasi, menjamin resolusi tingkat mikrovolt.</li>
+<li><strong>Modul GPS NEO-6M:</strong> Dihubungkan lewat UART hardware. Menghitung kecepatan motor real-time dan menghitung jarak geodesik terakumulasi memakai <strong>Haversine Formula</strong> antar titik koordinat GPS berurutan.</li>
+<li><strong>Pengondisian Daya:</strong> Konverter buck DC-DC step-down yang menurunkan tegangan aki motor (12.6V–14.4V saat pengisian) ke rel 5V yang stabil dengan proteksi polaritas terbalik dan kapasitor penyaring.</li>
 </ul>
 
-<h2>The 3-Tier Digital Filtering Algorithm</h2>
-<p>Raw float sensor data resembles chaotic waves. To extract the true liquid fuel volume without causing unacceptable lag, I formulated a sequential 3-tier software filter executing directly on the ESP32:</p>
+<h2>Algoritma Penyaringan Digital 3 Tahap</h2>
+<p>Data sensor pelampung mentah mirip gelombang yang kacau. Untuk mengekstrak volume bahan bakar yang sebenarnya tanpa menimbulkan lag yang tak bisa diterima, saya merumuskan filter perangkat lunak 3 tahap berurutan yang dieksekusi langsung di ESP32:</p>
 <figure>
-<img src="fuel-2-filter.svg" alt="Three line plots of the same 240-sample window: raw sensor output with impulse spikes over a slosh wave, then the same data after a 7-sample median filter with spikes removed, then after EMA and hysteresis smoothing showing a clean decline." width="880" height="292" loading="lazy" decoding="async">
-<figcaption>The same 240-sample window rendered through each stage. The downward slope is genuine fuel burn; everything riding on top of it is noise the filter has to remove without inventing lag.</figcaption>
+<img src="fuel-2-filter.svg" alt="Tiga plot garis dari jendela 240 sampel yang sama: output sensor mentah dengan lonjakan impuls di atas gelombang sloshing, lalu data yang sama setelah median filter 7 sampel dengan lonjakan terhapus, lalu setelah penghalusan EMA dan hysteresis yang menunjukkan penurunan bersih." width="880" height="292" loading="lazy" decoding="async">
+<figcaption>Jendela 240 sampel yang sama, ditampilkan setelah tiap tahap. Kemiringan ke bawah itu pembakaran BBM yang sesungguhnya; semua yang menumpang di atasnya adalah noise yang harus dibuang filter tanpa menciptakan lag.</figcaption>
 </figure>
 
-<h3>1. Median Filter (7-Sample Window)</h3>
-<p>Mechanical shock from potholes and ignition pulses produce high-amplitude, single-sample outlier spikes. A standard moving average would smear these spikes into the data. A 7-sample moving median filter effectively strips extreme statistical outliers while preserving true level transitions:</p>
+<h3>1. Median Filter (Jendela 7 Sampel)</h3>
+<p>Guncangan mekanis dari lubang jalan dan pulsa pengapian menghasilkan lonjakan outlier amplitudo tinggi pada satu sampel. Moving average biasa akan menyebarkan lonjakan itu ke seluruh data. Median filter bergerak 7 sampel secara efektif membuang outlier statistik ekstrem sekaligus mempertahankan transisi level yang sesungguhnya:</p>
 <pre><code>// Sort the window and select the middle value
 float median = sampleWindow[WINDOW_SIZE / 2];</code></pre>
 
 <h3>2. Exponential Moving Average (EMA, &alpha; = 0.1)</h3>
-<p>After impulsive spikes are removed, fluid sloshing produces periodic oscillatory waves as fuel sloshes back and forth inside the baffled tank. I implemented an EMA filter with a smoothing factor of &alpha; = 0.1:</p>
+<p>Setelah lonjakan impulsif dihilangkan, sloshing bahan bakar menghasilkan gelombang osilasi periodik saat bahan bakar berguncang bolak-balik di dalam tangki bersekat. Saya mengimplementasikan filter EMA dengan faktor penghalusan &alpha; = 0.1:</p>
 <pre><code>filteredFuel = (&alpha; * currentSample) + ((1.0f - &alpha;) * previousFilteredFuel);</code></pre>
-<p>This provides heavy attenuation against sloshing waves while responding steadily when fuel is genuinely consumed over distance or rapidly added at a petrol station.</p>
+<p>Ini memberi atenuasi berat terhadap gelombang sloshing sekaligus merespons dengan stabil ketika bahan bakar benar-benar terpakai seiring jarak atau ditambahkan cepat di SPBU.</p>
 
-<h3>3. Hysteresis Band (&Delta; = 0.03 L)</h3>
-<p>To avoid "hunting" and phantom telemetry updates while idling at traffic lights, a deadband threshold of 0.03 Liters was enforced. Minor noise below this delta is suppressed from mutating the reported volume.</p>
+<h3>3. Pita Hysteresis (&Delta; = 0.03 L)</h3>
+<p>Untuk menghindari "hunting" dan pembaruan telemetri palsu saat idle di lampu merah, ambang deadband 0.03 liter diberlakukan. Noise kecil di bawah delta ini ditekan agar tidak mengubah volume yang dilaporkan.</p>
 
-<h2>Secure Telemetry & Cloud Analytics</h2>
-<p>Telemetry packets are formatted as JSON payloads containing timestamp, latitude, longitude, speed, raw ADC voltage, filtered fuel level (L), trip distance (km), and real-time efficiency (km/L).</p>
+<h2>Telemetri Aman & Analitik Cloud</h2>
+<p>Paket telemetri diformat sebagai payload JSON berisi timestamp, latitude, longitude, kecepatan, tegangan ADC mentah, level BBM terfilter (L), jarak perjalanan (km), dan efisiensi real-time (km/L).</p>
 <ul>
-<li><strong>MQTT TLS (Port 8883):</strong> Security is paramount on connected vehicles. Telemetry packets are encrypted using TLS with X.509 certificate validation to ensure packets cannot be sniffed or spoofed over cellular networks.</li>
-<li><strong>Django & PostgreSQL Backend:</strong> A Python Django server acts as the central ingestion broker, storing historical time-series logs in PostgreSQL and rendering interactive journey metrics, fuel consumption charts, and refuel detection logs.</li>
+<li><strong>MQTT TLS (Port 8883):</strong> Keamanan adalah hal utama pada kendaraan yang terhubung. Paket telemetri dienkripsi memakai TLS dengan validasi sertifikat X.509 agar paket tidak bisa disadap atau dipalsukan lewat jaringan seluler.</li>
+<li><strong>Backend Django & PostgreSQL:</strong> Server Django Python berperan sebagai broker ingestion pusat, menyimpan log time-series historis di PostgreSQL dan menampilkan metrik perjalanan interaktif, grafik konsumsi BBM, dan log deteksi pengisian ulang.</li>
 </ul>
 
-<h2>Results & Impact</h2>
-<p>The system was installed and road-tested across Bandung in dense traffic and highway conditions:</p>
+<h2>Hasil & Dampak</h2>
+<p>Sistem dipasang dan diuji jalan di seluruh Bandung dalam lalu lintas padat dan kondisi jalan tol:</p>
 <ul>
-<li><strong>Zero Slosh Spikes:</strong> The 3-tier filter completely eliminated false drops during hard braking and acceleration.</li>
-<li><strong>Instant Refuel Detection:</strong> When the fuel cap was opened and petrol added, the filter recognized the rapid monotonic rise within 3 seconds and logged a verified refuel event.</li>
-<li><strong>Actionable Metrics:</strong> Successfully provided accurate km/L metrics, enabling the rider to observe immediate correlations between throttle aggressiveness and fuel expenditure.</li>
+<li><strong>Nol Lonjakan Sloshing:</strong> Filter 3 tahap sepenuhnya menghilangkan penurunan palsu saat pengereman dan akselerasi keras.</li>
+<li><strong>Deteksi Pengisian Instan:</strong> Saat tutup tangki dibuka dan bensin ditambahkan, filter mengenali kenaikan monotonik yang cepat dalam 3 detik dan mencatat peristiwa pengisian yang terverifikasi.</li>
+<li><strong>Metrik yang Bisa Ditindaklanjuti:</strong> Berhasil menyediakan metrik km/L yang akurat, memungkinkan pengendara melihat korelasi langsung antara agresivitas gas dan pengeluaran BBM.</li>
 </ul>
 </article>
-<div class="tags"><p>Tags: ESP32 · C++ PlatformIO · ADS1115 · Median Filter · EMA · MQTT TLS · Django · PostgreSQL · Capstone UNIKOM</p></div>
+<div class="tags"><p>Tag: ESP32 · C++ PlatformIO · ADS1115 · Median Filter · EMA · MQTT TLS · Django · PostgreSQL · Capstone UNIKOM</p></div>
 <footer class="site"><div class="in">
-<div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">IoT &amp; Embedded Engineer · Mobile Developer · Certified System Analyst</p></div>
-<a class="cta" href="mailto:adhilmy159@gmail.com">Contact me</a>
+<div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">Insinyur IoT &amp; Embedded · Pengembang Mobile · System Analyst Bersertifikat</p></div>
+<a class="cta" href="mailto:adhilmy159@gmail.com">Hubungi saya</a>
 </div></footer>
 </body></html>

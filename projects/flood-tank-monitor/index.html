@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Designing the Screen Before the System — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="UI/UX case study: two interfaces for a flood and water tank system &mdash; a two-screen LVGL wall panel for ESP32-P4, and a 25-screen companion mobile app &mdash; and the reasoning behind both.">
-<meta property="og:title" content="Designing the Screen Before the System — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="UI/UX case study: two interfaces for a flood and water tank system &mdash; a two-screen LVGL wall panel for ESP32-P4, and a 25-screen companion mobile app &mdash; and the reasoning behind both.">
+<title>Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan</title>
+<meta name="description" content="Studi kasus UI/UX: dua antarmuka untuk sistem banjir dan tangki air &mdash; panel dinding LVGL dua layar untuk ESP32-P4, dan aplikasi pendamping seluler 25 layar &mdash; beserta alasan di balik keduanya.">
+<meta property="og:title" content="Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan">
+<meta property="og:description" content="Studi kasus UI/UX: dua antarmuka untuk sistem banjir dan tangki air &mdash; panel dinding LVGL dua layar untuk ESP32-P4, dan aplikasi pendamping seluler 25 layar &mdash; beserta alasan di balik keduanya.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -80,205 +80,205 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <meta property="og:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — IoT and embedded engineer, mobile developer, certified system analyst">
+<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — insinyur IoT dan embedded, pengembang seluler, analis sistem bersertifikat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Designing the Screen Before the System — Hilmy Abdurrahman Darmawan">
+<meta name="twitter:title" content="Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan">
 <meta name="twitter:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/og-card.png">
 </head><body>
 <div class="bar"><header class="site"><a class="nm" href="../../index.html">Hilmy Abdurrahman Darmawan</a>
-<nav><a href="../../projects.html">← All projects</a><a href="../../index.html#work">Journey</a><a href="../../index.html#contact">Contact</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf">CV</a></nav></header></div>
-<div class="masthead"><p class="eyebrow">UI/UX case study</p><h1 class="title">Designing the Screen Before the System</h1><p class="deck">Flood &amp; Water Tank Monitoring — the interface layer, designed twice: an ESP32-P4 wall panel for two people who were never going to open an app, and the 25-screen companion app for the person who maintains the system.</p></div><div class="summary"><div class="box"><div><b>My role</b><p>UI/UX design — screen flow, layout, visual system, and the interaction model. The firmware, sensor network, and enclosure were built by the rest of the Aligness team.</p></div><div><b>What I designed</b><p>Two surfaces. A two-screen interface for a 7-inch wall panel — a home menu with two oversized entries and a one-glance dashboard — plus the full mobile companion app in Figma: 25 screens across authentication, home and status, device pairing, and settings.</p></div><div><b>Result</b><p>The panel design shipped, is mounted, and runs in the house daily — the screens below are photographs of the real device. The app is designed and specified but not yet built.</p></div></div></div><article><hr />
-<h2>Background</h2>
-<p>Two things go wrong at my house.</p>
-<p>When it rains hard, the porch floods, and someone has to drag out a water pump and drain it by hand. The second one is quieter but happens more often: there are two water tanks, and filling them means standing at the faucets and switching the flow from one tank to the other the moment the first one is full — and the only way to know it's full is to go and look.</p>
-<p>Neither problem is hard. Both need someone to be physically present, paying attention, at the right moment.</p>
-<p>The people at my house are my parents. They are old enough that "go outside during a rainstorm and set up a pump" and "climb up and check a tank, then switch a faucet" are not small requests.</p>
-<p>That last sentence is the entire design brief. Not <em>design a smart home interface</em>. Design something my parents will actually use. And that immediately demoted the obvious answer.</p>
-<p>The obvious answer is a phone app. It's cheaper, faster to build, and most IoT projects stop there. But an app assumes a user who will install it, keep it updated, remember which icon it is, and open it before they need it. My parents will not do that, and I don't blame them. What they will use is a thing on the wall that is always showing the answer, with buttons you press.</p>
-<p>So the panel is the primary surface, and it is the one that shipped. The app still exists — I designed all 25 screens of it — but as a companion for the case where nobody is home, not as the thing my parents have to remember. That ordering is the whole argument, and the rest of this page is about both surfaces in that order.</p>
-<blockquote>The interface came first, and everything else was built to feed it.</blockquote>
-<h2>My role, precisely</h2>
-<p>This is a team project and I want the boundary to be honest, because the interesting part of it is narrow and specific.</p>
+<nav><a href="../../projects.html">← Semua proyek</a><a href="../../index.html#work">Perjalanan</a><a href="../../index.html#contact">Kontak</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf">CV</a></nav></header></div>
+<div class="masthead"><p class="eyebrow">Studi kasus UI/UX</p><h1 class="title">Merancang Layar Sebelum Sistemnya</h1><p class="deck">Pemantauan Banjir &amp; Tangki Air — lapisan antarmuka, dirancang dua kali: panel dinding ESP32-P4 untuk dua orang yang tidak akan pernah membuka aplikasi, dan aplikasi pendamping 25 layar untuk orang yang merawat sistemnya.</p></div><div class="summary"><div class="box"><div><b>Peran saya</b><p>Desain UI/UX — alur layar, tata letak, sistem visual, dan model interaksi. Firmware, jaringan sensor, dan enclosure dikerjakan oleh anggota tim Aligness lainnya.</p></div><div><b>Yang saya rancang</b><p>Dua permukaan. Antarmuka dua layar untuk panel dinding 7 inci — menu beranda dengan dua entri besar dan dashboard sekali lihat — plus aplikasi pendamping seluler lengkap di Figma: 25 layar mencakup autentikasi, beranda dan status, pemasangan perangkat, serta pengaturan.</p></div><div><b>Hasil</b><p>Desain panel sudah dirilis, terpasang, dan berjalan di rumah setiap hari — layar-layar di bawah ini adalah foto perangkat aslinya. Aplikasinya sudah dirancang dan dispesifikasikan tetapi belum dibangun.</p></div></div></div><article><hr />
+<h2>Latar belakang</h2>
+<p>Ada dua hal yang sering bermasalah di rumah saya.</p>
+<p>Saat hujan deras, teras depan banjir, dan seseorang harus menyeret pompa air keluar dan menyedotnya dengan tangan. Masalah kedua lebih sunyi tetapi lebih sering terjadi: ada dua tangki air, dan mengisinya berarti berdiri di depan keran dan memindahkan aliran dari satu tangki ke tangki lain begitu yang pertama penuh — dan satu-satunya cara tahu sudah penuh adalah pergi melihatnya.</p>
+<p>Tidak satu pun dari masalah itu sulit. Keduanya butuh seseorang hadir secara fisik, memperhatikan, pada saat yang tepat.</p>
+<p>Orang-orang di rumah saya adalah orang tua saya. Usia mereka sudah cukup sehingga "keluar saat hujan badai dan memasang pompa" dan "naik memeriksa tangki, lalu memutar keran" bukan permintaan kecil.</p>
+<p>Kalimat terakhir itu adalah seluruh ringkasan desainnya. Bukan <em>rancang antarmuka smart home</em>. Rancang sesuatu yang benar-benar akan dipakai orang tua saya. Dan itu langsung menyingkirkan jawaban yang paling jelas.</p>
+<p>Jawaban paling jelas adalah aplikasi ponsel. Lebih murah, lebih cepat dibangun, dan sebagian besar proyek IoT berhenti di situ. Tapi aplikasi mengandaikan pengguna yang mau memasangnya, merawat pembaruannya, mengingat ikonnya, dan membukanya sebelum benar-benar butuh. Orang tua saya tidak akan melakukan itu, dan saya tidak menyalahkan mereka. Yang akan mereka pakai adalah benda di dinding yang selalu menampilkan jawabannya, dengan tombol yang ditekan.</p>
+<p>Jadi panel adalah permukaan utamanya, dan itulah yang dirilis. Aplikasinya tetap ada — saya merancang seluruh 25 layarnya — tetapi sebagai pendamping untuk keadaan saat tidak ada orang di rumah, bukan sebagai sesuatu yang harus diingat orang tua saya. Urutan itu adalah inti argumennya, dan sisa halaman ini membahas kedua permukaan dalam urutan tersebut.</p>
+<blockquote>Antarmukanya lebih dulu, dan semua yang lain dibangun untuk memasoknya.</blockquote>
+<h2>Peran saya, secara tepat</h2>
+<p>Ini proyek tim dan saya ingin batasannya jujur, karena bagian yang menarik justru sempit dan spesifik.</p>
 <ul>
-<li><strong>I designed both interfaces.</strong> The wall panel — screen flow, layout, status vocabulary, colour and type system, interaction model, and the states each screen has to survive. And the mobile companion app in full: 25 screens across four flows. That is the work described below.</li>
-<li><strong>I did not build the rest.</strong> The ESP32 firmware, the sensor nodes, the MQTT plumbing, the panel enclosure, and the LVGL implementation were built by the other members of Aligness — Dede Sopian on the board work and firmware support among them. The design was handed to them and implemented on the device.</li>
+<li><strong>Saya merancang kedua antarmuka.</strong> Panel dinding — alur layar, tata letak, kosakata status, sistem warna dan tipografi, model interaksi, serta keadaan yang harus dilewati setiap layar. Dan aplikasi pendamping seluler secara utuh: 25 layar dalam empat alur. Itulah pekerjaan yang dijelaskan di bawah.</li>
+<li><strong>Sisanya bukan saya yang bangun.</strong> Firmware ESP32, node sensor, saluran MQTT, enclosure panel, dan implementasi LVGL dikerjakan oleh anggota Aligness lainnya — Dede Sopian antara lain pada pekerjaan board dan dukungan firmware. Desainnya diserahkan kepada mereka dan diimplementasikan di perangkat.</li>
 </ul>
-<p>So the questions I actually owned were: what does each operator see, in what order, at what size, and what does the screen say when the news is bad.</p>
-<h2>The constraints that shaped everything</h2>
-<p>A wall panel is not a phone. The differences are not aesthetic, they're physical, and they set every number in the design.</p>
+<p>Jadi pertanyaan yang benar-benar saya pegang adalah: apa yang dilihat setiap operator, dalam urutan apa, sebesar apa, dan apa yang dikatakan layar ketika kabarnya buruk.</p>
+<h2>Batasan yang membentuk semuanya</h2>
+<p>Panel dinding bukan ponsel. Perbedaannya bukan soal estetika, melainkan fisik, dan itu menentukan setiap angka dalam desainnya.</p>
 <table>
 <thead>
-<tr><th>Constraint</th><th>What it forced</th></tr>
+<tr><th>Batasan</th><th>Yang dipaksanya</th></tr>
 </thead>
 <tbody>
-<tr><td>Read from 1.5–2 m away, standing</td><td data-label="What it forced">Type large enough to read without leaning in; no paragraph anywhere on the dashboard</td></tr>
-<tr><td>Glare from a window, plus a lit porch at night</td><td data-label="What it forced">High contrast, solid fills, no thin hairlines, no low-contrast grey-on-grey</td></tr>
-<tr><td>Operated with a thumb, sometimes wet</td><td data-label="What it forced">Two destinations on the home menu, not a nav bar; large hit areas; no scrolling</td></tr>
-<tr><td>Operators who will not read instructions</td><td data-label="What it forced">Every control shows its own current state; nothing has to be remembered</td></tr>
-<tr><td>Colour vision is not guaranteed</td><td data-label="What it forced">Status is a word plus an icon plus a colour — never colour alone</td></tr>
+<tr><td>Dibaca dari jarak 1.5–2 m sambil berdiri</td><td data-label="Yang dipaksanya">Huruf cukup besar untuk dibaca tanpa mendekat; tidak ada paragraf di mana pun pada dashboard</td></tr>
+<tr><td>Silau dari jendela, ditambah teras yang menyala di malam hari</td><td data-label="Yang dipaksanya">Kontras tinggi, isian solid, tanpa garis rambut tipis, tanpa abu-abu di atas abu-abu berkontras rendah</td></tr>
+<tr><td>Dioperasikan dengan ibu jari, kadang dalam keadaan basah</td><td data-label="Yang dipaksanya">Dua tujuan di menu beranda, bukan bilah navigasi; area sentuh besar; tanpa gulir</td></tr>
+<tr><td>Operator yang tidak akan membaca petunjuk</td><td data-label="Yang dipaksanya">Setiap kontrol menampilkan keadaannya sendiri saat ini; tidak ada yang perlu diingat</td></tr>
+<tr><td>Penglihatan warna tidak bisa dijamin</td><td data-label="Yang dipaksanya">Status berupa kata plus ikon plus warna — tidak pernah warna saja</td></tr>
 </tbody>
 </table>
-<h2>The two screens</h2>
-<h3>1. Home menu — two doors, nothing else</h3>
-<p>The first screen is not a dashboard. It's a choice, and there are only two things to choose between: the water tanks, and the flood.</p>
-<figure><img src="image.png" alt="Home menu of the wall panel: time and date, the Aligness mark, and two large buttons labelled WATER TANK MONITORING and FLOOD MONITORING" loading="lazy" decoding="async" width="1040" height="795"><figcaption>Home. One colour, one brand mark, two destinations — and the clock in the corner.</figcaption></figure>
-<p>The reasoning, in order of how much it mattered:</p>
+<h2>Dua layarnya</h2>
+<h3>1. Menu beranda — dua pintu, tidak ada yang lain</h3>
+<p>Layar pertama bukan dashboard. Ia adalah pilihan, dan hanya ada dua hal yang bisa dipilih: tangki air, dan banjir.</p>
+<figure><img src="image.png" alt="Menu beranda panel dinding: waktu dan tanggal, tanda Aligness, dan dua tombol besar berlabel WATER TANK MONITORING dan FLOOD MONITORING" loading="lazy" decoding="async" width="1040" height="795"><figcaption>Beranda. Satu warna, satu tanda merek, dua tujuan — dan jam di sudutnya.</figcaption></figure>
+<p>Alasannya, diurutkan menurut seberapa besar pengaruhnya:</p>
 <ul>
-<li><strong>Two buttons, not a list.</strong> The system only ever answers two questions. A list of two is a list you have to read; two buttons are two targets you hit.</li>
-<li><strong>Stacked and equal weight.</strong> No primary and no secondary, because which one matters more depends on the weather and the panel doesn't get to guess. Both are tall enough to hit with a thumb without aiming.</li>
-<li><strong>Labels in plain words.</strong> <em>Water Tank Monitoring</em> and <em>Flood Monitoring</em>, spelled out at full size. No icons-only tile, no abbreviations, no house-shaped glyph to decode.</li>
-<li><strong>One saturated colour, used as identity.</strong> The whole screen is a single cyan field with white cards on it. From across the room you recognise the screen before you read a word of it — and it looks nothing like the white dashboard, so you always know which screen you're on.</li>
-<li><strong>Time and date always visible.</strong> Top right, unmissable, because the panel is mounted where a clock would otherwise be. A device that's useful when nothing is wrong is a device that stays plugged in.</li>
-<li><strong>No settings, no history, no graphs.</strong> Every one of those is a thing that can be pressed by mistake.</li>
+<li><strong>Dua tombol, bukan daftar.</strong> Sistem ini hanya menjawab dua pertanyaan. Daftar berisi dua item adalah daftar yang harus dibaca; dua tombol adalah dua sasaran yang langsung ditekan.</li>
+<li><strong>Bertumpuk dan berbobot sama.</strong> Tidak ada primer dan tidak ada sekunder, karena mana yang lebih penting bergantung pada cuaca dan panel tidak berhak menebak. Keduanya cukup tinggi untuk ditekan dengan ibu jari tanpa membidik.</li>
+<li><strong>Label dengan kata biasa.</strong> <em>Water Tank Monitoring</em> dan <em>Flood Monitoring</em>, ditulis lengkap dalam ukuran penuh. Tidak ada kotak berisi ikon saja, tidak ada singkatan, tidak ada lambang berbentuk rumah yang harus ditafsirkan.</li>
+<li><strong>Satu warna jenuh, dipakai sebagai identitas.</strong> Seluruh layar adalah satu bidang sian dengan kartu putih di atasnya. Dari seberang ruangan Anda mengenali layarnya sebelum membaca satu kata pun — dan tampilannya sama sekali tidak mirip dashboard putih, jadi Anda selalu tahu sedang di layar mana.</li>
+<li><strong>Waktu dan tanggal selalu terlihat.</strong> Kanan atas, tidak mungkin terlewat, karena panel dipasang di tempat yang biasanya ditempati jam dinding. Perangkat yang berguna saat tidak ada masalah adalah perangkat yang tetap tercolok.</li>
+<li><strong>Tanpa pengaturan, tanpa riwayat, tanpa grafik.</strong> Semua itu adalah hal yang bisa tertekan tanpa sengaja.</li>
 </ul>
-<h3>2. Flood screen — one glance, one verdict</h3>
-<figure><img src="image-1.png" alt="Dashboard of the wall panel: date, a 24 degree weather tile reading Cuaca Cerah, a dark Pump Control card with a toggle switch, and a Potensi Bencana section reading NORMAL in green beside a house illustration" loading="lazy" decoding="async" width="939" height="1040"><figcaption>The dashboard. Weather on the left, the one control that matters on the right, the verdict underneath.</figcaption></figure>
-<p>This is what the FLOOD MONITORING button opens. The layout reads top-left to bottom-right in the order the household actually thinks:</p>
+<h3>2. Layar banjir — sekali lihat, satu putusan</h3>
+<figure><img src="image-1.png" alt="Dashboard panel dinding: tanggal, kotak cuaca 24 derajat bertuliskan Cuaca Cerah, kartu Pump Control gelap dengan sakelar, dan bagian Potensi Bencana bertuliskan NORMAL berwarna hijau di samping ilustrasi rumah" loading="lazy" decoding="async" width="939" height="1040"><figcaption>Dashboard-nya. Cuaca di kiri, satu-satunya kontrol yang penting di kanan, putusannya di bawah.</figcaption></figure>
+<p>Inilah yang terbuka saat tombol FLOOD MONITORING ditekan. Tata letaknya dibaca dari kiri atas ke kanan bawah, mengikuti urutan berpikir penghuni rumah:</p>
 <ol>
-<li><strong>What day is it.</strong> Orientation before information.</li>
-<li><strong>What's the weather.</strong> 24°, clear, with the condition written out — this is the input that predicts the flood, so it sits above the verdict.</li>
-<li><strong>The pump switch.</strong> The only control on the screen, in a dark card so it separates from everything else, showing its own state as a physical-looking toggle. If it's on, you can see it's on from the doorway.</li>
-<li><strong>Potensi Bencana — NORMAL.</strong> The verdict. One word, in green, with a shield-check icon, and a short advisory line under it that names the numbers behind it: 24 °C, 72% humidity, keep watching.</li>
+<li><strong>Hari apa ini.</strong> Orientasi sebelum informasi.</li>
+<li><strong>Bagaimana cuacanya.</strong> 24°, cerah, dengan kondisinya dituliskan — inilah masukan yang memprediksi banjir, jadi posisinya di atas putusan.</li>
+<li><strong>Sakelar pompa.</strong> Satu-satunya kontrol di layar, di dalam kartu gelap supaya terpisah dari yang lain, menampilkan keadaannya sendiri sebagai sakelar yang terlihat fisik. Kalau menyala, Anda bisa melihatnya menyala dari pintu.</li>
+<li><strong>Potensi Bencana — NORMAL.</strong> Putusannya. Satu kata, berwarna hijau, dengan ikon perisai centang, dan satu baris keterangan singkat di bawahnya yang menyebut angka di baliknya: 24 °C, kelembapan 72%, terus pantau.</li>
 </ol>
-<p>The word choice matters more than it looks. <em>Potensi Bencana</em> — disaster potential — rather than <em>Status Banjir</em>, because the panel is making a forward-looking claim, not reporting a current condition. "Normal" is a verdict; "0 cm" would be a measurement the operator has to interpret.</p>
-<p>The house illustration is doing work too, and it's the one place I'd expect a designer to disagree with me. It's decorative — it does not change with the water level. What it buys is a shape the eye lands on first and reads as <em>home</em>, so the verdict next to it is about the house rather than about a sensor. On a screen with no other imagery, it's also the thing that makes the panel feel like an appliance instead of a debug console.</p>
-<p>What it doesn't do is scale to a bad state. There is no flooding version of that illustration yet, which is exactly the kind of gap that shows up the first time the screen has to say something urgent.</p>
-<h2>Decisions I'd defend</h2>
+<p>Pilihan katanya lebih penting daripada kelihatannya. <em>Potensi Bencana</em> — bukan <em>Status Banjir</em>, karena panel sedang membuat klaim ke depan, bukan melaporkan kondisi saat ini. "Normal" adalah putusan; "0 cm" adalah pengukuran yang harus ditafsirkan sendiri oleh operator.</p>
+<p>Ilustrasi rumahnya juga bekerja, dan di sinilah saya menduga seorang desainer akan berbeda pendapat dengan saya. Ilustrasi itu dekoratif — ia tidak berubah mengikuti ketinggian air. Yang didapat darinya adalah bentuk yang pertama ditangkap mata dan dibaca sebagai <em>rumah</em>, sehingga putusan di sebelahnya terasa tentang rumah itu, bukan tentang sebuah sensor. Di layar yang tidak punya gambar lain, ilustrasi itu juga yang membuat panel terasa seperti peralatan rumah tangga alih-alih konsol debug.</p>
+<p>Yang tidak dilakukannya adalah menyesuaikan diri ke keadaan buruk. Belum ada versi banjir dari ilustrasi itu, dan justru itulah jenis celah yang baru terlihat saat pertama kali layar harus menyampaikan sesuatu yang mendesak.</p>
+<h2>Keputusan yang saya pertahankan</h2>
 <table>
 <thead>
-<tr><th>Question</th><th>Decision</th><th>Why</th></tr>
+<tr><th>Pertanyaan</th><th>Keputusan</th><th>Alasan</th></tr>
 </thead>
 <tbody>
-<tr><td>How does someone reach the tank screen?</td><td data-label="Decision">One oversized button on a menu</td><td data-label="Why">Nothing to learn, nothing to scroll, nothing to mis-hit</td></tr>
-<tr><td>How is status read from across the room?</td><td data-label="Decision">Word + colour + icon, never a chart</td><td data-label="Why">"NORMAL" with a green shield resolves faster than any graph at 2 m</td></tr>
-<tr><td>Where does weather go?</td><td data-label="Decision">Above the verdict, same size as the pump card</td><td data-label="Why">Rain is the cause; the risk reading is the effect. Cause first.</td></tr>
-<tr><td>How is the pump driven?</td><td data-label="Decision">A toggle that always shows its own state</td><td data-label="Why">The one irreversible action in the system should look like a light switch, not a menu item</td></tr>
-<tr><td>What language?</td><td data-label="Decision">Indonesian for the operators, an EN pill for demos</td><td data-label="Why">The people who live with it read Indonesian; visitors and reviewers don't</td></tr>
-<tr><td>What is deliberately absent?</td><td data-label="Decision">History, graphs, per-tank detail, settings</td><td data-label="Why">Every extra widget is paid for in glanceability, and the operators will never use it</td></tr>
+<tr><td>Bagaimana orang mencapai layar tangki?</td><td data-label="Keputusan">Satu tombol besar di sebuah menu</td><td data-label="Alasan">Tidak ada yang perlu dipelajari, tidak ada yang perlu digulir, tidak ada yang bisa salah tekan</td></tr>
+<tr><td>Bagaimana status dibaca dari seberang ruangan?</td><td data-label="Keputusan">Kata + warna + ikon, tidak pernah grafik</td><td data-label="Alasan">"NORMAL" dengan perisai hijau lebih cepat dipahami daripada grafik apa pun pada jarak 2 m</td></tr>
+<tr><td>Di mana cuaca diletakkan?</td><td data-label="Keputusan">Di atas putusan, seukuran kartu pompa</td><td data-label="Alasan">Hujan adalah sebabnya; bacaan risiko adalah akibatnya. Sebab lebih dulu.</td></tr>
+<tr><td>Bagaimana pompa dikendalikan?</td><td data-label="Keputusan">Sakelar yang selalu menampilkan keadaannya sendiri</td><td data-label="Alasan">Satu-satunya tindakan tak terbalikkan dalam sistem ini seharusnya terlihat seperti sakelar lampu, bukan item menu</td></tr>
+<tr><td>Bahasa apa?</td><td data-label="Keputusan">Indonesia untuk operator, pil EN untuk demo</td><td data-label="Alasan">Orang yang tinggal dengan alat ini membaca bahasa Indonesia; tamu dan peninjau tidak</td></tr>
+<tr><td>Apa yang sengaja tidak ada?</td><td data-label="Keputusan">Riwayat, grafik, detail per tangki, pengaturan</td><td data-label="Alasan">Setiap widget tambahan dibayar dengan kemampuan sekali lihat, dan operator tidak akan pernah memakainya</td></tr>
 </tbody>
 </table>
-<h2>What I'd change next</h2>
-<p>Writing this down honestly is more useful than a clean screen.</p>
+<h2>Yang akan saya ubah berikutnya</h2>
+<p>Menuliskannya dengan jujur lebih berguna daripada layar yang bersih.</p>
 <ul>
-<li><strong>The two screens disagree about language.</strong> The home menu is entirely English — <em>WATER TANK MONITORING</em>, <em>FLOOD MONITORING</em>, <em>SEP 21 MON</em> — while the flood screen is Indonesian (<em>Cuaca Cerah</em>, <em>Potensi Bencana</em>, <em>Senin, 21 September 2026</em>) with English leaking through on <em>Pump Control</em>. The <em>EN</em> pill in the corner implies a switch that doesn't actually flip everything. For an operator who reads one language, that's two vocabularies to learn for one device. First thing I'd fix: one language per build, and the pill switches all of it or none of it.</li>
-<li><strong>The FPS and CPU readout is still visible.</strong> Bottom right, in the shipped screenshots. Useful during development, wrong on a wall — it's the only text on the panel that a household member cannot act on.</li>
-<li><strong>There's no visible automatic/manual mode.</strong> The pump switch implies manual control, but the system also starts the pump on its own, and the operator has no way to see which mode they're in. That's a state the interface owes the user and currently doesn't pay.</li>
-<li><strong>Alerting isn't designed on the panel.</strong> It can only tell you something if you're standing in front of it, which is the exact failure of the original problem. The app has a Messages screen that covers the case where nobody is home, but the panel itself still has no buzzer with a designed pattern — that is the missing screen on the wall, not in the app.</li>
-<li><strong>The tank screen isn't captured here.</strong> It exists on the device and follows the same rules: level as a large number, the tank as a shape, and a state word. I'll add it when I have a clean photograph of it.</li>
+<li><strong>Kedua layar tidak sepakat soal bahasa.</strong> Menu beranda sepenuhnya bahasa Inggris — <em>WATER TANK MONITORING</em>, <em>FLOOD MONITORING</em>, <em>SEP 21 MON</em> — sementara layar banjir berbahasa Indonesia (<em>Cuaca Cerah</em>, <em>Potensi Bencana</em>, <em>Senin, 21 September 2026</em>) dengan bahasa Inggris bocor lewat <em>Pump Control</em>. Pil <em>EN</em> di sudut menyiratkan adanya sakelar yang sebenarnya tidak membalik semuanya. Bagi operator yang hanya membaca satu bahasa, itu dua kosakata untuk satu perangkat. Hal pertama yang akan saya perbaiki: satu bahasa per build, dan pil itu mengganti semuanya atau tidak sama sekali.</li>
+<li><strong>Bacaan FPS dan CPU masih terlihat.</strong> Kanan bawah, di tangkapan layar versi rilis. Berguna saat pengembangan, salah di dinding — itu satu-satunya teks di panel yang tidak bisa ditindaklanjuti penghuni rumah.</li>
+<li><strong>Tidak ada mode otomatis/manual yang terlihat.</strong> Sakelar pompa menyiratkan kendali manual, padahal sistem juga menyalakan pompa sendiri, dan operator tidak punya cara melihat sedang di mode mana. Itu keadaan yang seharusnya diberikan antarmuka kepada pengguna, dan saat ini belum diberikan.</li>
+<li><strong>Peringatan belum dirancang di panel.</strong> Panel hanya bisa memberi tahu kalau Anda berdiri di depannya, yang justru kegagalan persis dari masalah awalnya. Aplikasi punya layar Messages yang menangani keadaan saat tidak ada orang di rumah, tetapi panelnya sendiri masih belum punya buzzer dengan pola yang dirancang — itulah layar yang hilang di dinding, bukan di aplikasi.</li>
+<li><strong>Layar tangki belum terekam di sini.</strong> Layar itu ada di perangkat dan mengikuti aturan yang sama: ketinggian sebagai angka besar, tangki sebagai bentuk, dan satu kata keadaan. Saya akan menambahkannya begitu punya foto yang bersih.</li>
 </ul>
-<h2>The second surface: the mobile app</h2>
-<p>The wall panel is not the whole design. The same system has a companion app, and it exists because the panel cannot do three things: it cannot follow you out of the room, it cannot show you what happened last Tuesday, and it cannot be configured without standing in front of it.</p>
-<p>So the app is designed for a different person than the panel is. The panel is for my parents, who want a verdict and a switch. The app is for whoever maintains the system — schedules, device pairing, thresholds, history. Designing both made the split obvious, and it's the most useful thing I took from this project: <strong>one system, two users, two interfaces, and neither one should try to serve both.</strong></p>
+<h2>Permukaan kedua: aplikasi seluler</h2>
+<p>Panel dinding bukan keseluruhan desainnya. Sistem yang sama punya aplikasi pendamping, dan aplikasi itu ada karena panel tidak bisa melakukan tiga hal: ia tidak bisa mengikuti Anda keluar ruangan, ia tidak bisa menunjukkan apa yang terjadi Selasa lalu, dan ia tidak bisa dikonfigurasi tanpa berdiri di depannya.</p>
+<p>Jadi aplikasi dirancang untuk orang yang berbeda dari pengguna panel. Panel untuk orang tua saya, yang ingin satu putusan dan satu sakelar. Aplikasi untuk siapa pun yang merawat sistem — jadwal, pemasangan perangkat, ambang batas, riwayat. Merancang keduanya membuat pemisahannya jelas, dan itulah hal paling berguna yang saya bawa dari proyek ini: <strong>satu sistem, dua pengguna, dua antarmuka, dan tidak satu pun dari keduanya boleh mencoba melayani keduanya.</strong></p>
 
-<h3>What's in the file</h3>
-<p>25 screens, counted: nine for authentication, seven for the home and status cluster, five for device pairing, and four for settings. Every one of them is reproduced below.</p>
+<h3>Isi filenya</h3>
+<p>25 layar, sudah dihitung: sembilan untuk autentikasi, tujuh untuk kelompok beranda dan status, lima untuk pemasangan perangkat, dan empat untuk pengaturan. Semuanya ditampilkan di bawah.</p>
 <table>
 <thead>
-<tr><th>Flow</th><th>Screens</th><th>What it covers</th></tr>
+<tr><th>Alur</th><th>Layar</th><th>Yang dicakup</th></tr>
 </thead>
 <tbody>
-<tr><td>Authentication</td><td data-label="Screens">9 &mdash; Splash &times;2, Login, Buat akun, Selesai Buat akun, Lupa kata sandi, Selesai Lupa kata sandi, Konfirmasi kata sandi baru, Kata sandi baru selesai</td><td data-label="What it covers">Both password-recovery branches and their confirmation states, not just the happy path. A sign-up that ends in a dead end is the usual defect here.</td></tr>
-<tr><td>Home &amp; status</td><td data-label="Screens">7 &mdash; home, Messages, Profile, Edit profile &times;2, Info sistem &times;2</td><td data-label="What it covers">The device dashboard, the event feed, the account screens, and a detail screen per tank/generator group.</td></tr>
-<tr><td>Device pairing</td><td data-label="Screens">5 &mdash; Klik Add Device, Light, Light Name, Light Added, and the home screen with the device in place</td><td data-label="What it covers">A four-step pairing flow with its entry point drawn separately, because the entry point is a state on the home screen, not a screen of its own.</td></tr>
-<tr><td>Settings</td><td data-label="Screens">4 &mdash; Settings, Setup Devices, Assistance, Settings with a confirm modal</td><td data-label="What it covers">The device list, help, and the destructive-action pattern. Logout gets Batal / Log out rather than a single button.</td></tr>
+<tr><td>Autentikasi</td><td data-label="Layar">9 &mdash; Splash &times;2, Login, Buat akun, Selesai Buat akun, Lupa kata sandi, Selesai Lupa kata sandi, Konfirmasi kata sandi baru, Kata sandi baru selesai</td><td data-label="Yang dicakup">Kedua cabang pemulihan kata sandi beserta keadaan konfirmasinya, bukan hanya jalur mulusnya. Pendaftaran yang berakhir di jalan buntu adalah cacat yang biasa terjadi di sini.</td></tr>
+<tr><td>Beranda &amp; status</td><td data-label="Layar">7 &mdash; home, Messages, Profile, Edit profile &times;2, Info sistem &times;2</td><td data-label="Yang dicakup">Dashboard perangkat, umpan peristiwa, layar akun, dan satu layar detail per kelompok tangki/generator.</td></tr>
+<tr><td>Pemasangan perangkat</td><td data-label="Layar">5 &mdash; Klik Add Device, Light, Light Name, Light Added, dan layar beranda dengan perangkatnya sudah terpasang</td><td data-label="Yang dicakup">Alur pemasangan empat langkah dengan titik masuknya digambar terpisah, karena titik masuk itu adalah keadaan pada layar beranda, bukan layar tersendiri.</td></tr>
+<tr><td>Pengaturan</td><td data-label="Layar">4 &mdash; Settings, Setup Devices, Assistance, Settings dengan modal konfirmasi</td><td data-label="Yang dicakup">Daftar perangkat, bantuan, dan pola tindakan destruktif. Logout mendapat Batal / Log out alih-alih satu tombol.</td></tr>
 </tbody>
 </table>
-<p>One thing worth flagging about the set: <strong>eight of the twenty-five are modal states, not screens.</strong> The sign-up confirmation, the reset-link notice, the password-changed notice, the save confirmation, the logout prompt, and three steps of the pairing flow are all the same underlying screen with a card over it. I drew them as separate frames because that is how the state gets reviewed, but they are one screen each in the build — which is the honest way to count them if what you care about is how much work the app actually has to do.</p>
-<h3>Every screen</h3>
-<p>Exported straight from the file, grouped by flow. The captions are mine and say what each frame is doing, not what it looks like.</p>
+<p>Satu hal yang perlu dicatat tentang kumpulan ini: <strong>delapan dari dua puluh lima itu keadaan modal, bukan layar.</strong> Konfirmasi pendaftaran, pemberitahuan tautan reset, pemberitahuan kata sandi berubah, konfirmasi simpan, prompt keluar, dan tiga langkah alur pemasangan semuanya adalah layar dasar yang sama dengan kartu di atasnya. Saya menggambarnya sebagai frame terpisah karena begitulah keadaan itu ditinjau, tetapi masing-masing hanya satu layar di dalam build — dan itu cara menghitung yang jujur kalau yang Anda pedulikan adalah seberapa banyak kerja yang benar-benar harus dilakukan aplikasinya.</p>
+<h3>Setiap layar</h3>
+<p>Diekspor langsung dari filenya, dikelompokkan menurut alur. Keterangannya milik saya dan menyebut apa yang dilakukan setiap frame, bukan bagaimana tampilannya.</p>
 
 <div class="screens">
 
-<h3>Authentication <span>9 frames</span></h3>
+<h3>Autentikasi <span>9 frame</span></h3>
 <div class="shots">
-<figure class="shot"><img src="Splash%20Screen.png" alt="Splash screen: a dark living-room photograph with the line Configure Your Moments" loading="lazy" decoding="async" width="360" height="736"><figcaption>The line lands before the app does. No logo animation, no spinner.</figcaption></figure>
-<figure class="shot"><img src="Splash%20Screen%20-%20Loading.png" alt="The same splash screen with a loading indicator beneath the line" loading="lazy" decoding="async" width="360" height="736"><figcaption>Same frame, once the session check starts. The wait is visible rather than implied.</figcaption></figure>
-<figure class="shot"><img src="Login.png" alt="Login screen: email and password fields, a Log In button, and links to create an account or reset a password" loading="lazy" decoding="async" width="360" height="736"><figcaption>Login. Both escapes are on the screen, not buried behind a link.</figcaption></figure>
-<figure class="shot"><img src="Buat%20akun%20baru.png" alt="Sign up screen with four fields: phone or email, password, full name, username, and a Daftar button" loading="lazy" decoding="async" width="360" height="736"><figcaption>Sign up. Four fields, and the button stays disabled until they are filled.</figcaption></figure>
-<figure class="shot"><img src="Selesai%20Buat%20akun%20baru.png" alt="Confirmation card over a dimmed sign-up screen reading Selesai Membuat Akun" loading="lazy" decoding="async" width="360" height="736"><figcaption>Account created — and a second notice saying to check the inbox.</figcaption></figure>
-<figure class="shot"><img src="Lupa%20kata%20sandi.png" alt="Forgot password screen: an email or phone field, a send-link button, and a QR code alternative" loading="lazy" decoding="async" width="360" height="736"><figcaption>Forgot password, with a QR route for people who never set an email.</figcaption></figure>
-<figure class="shot"><img src="Selesai%20Lupa%20kata%20sandi.png" alt="Confirmation card reading Tautan Berhasil Dikirim over a dimmed reset screen" loading="lazy" decoding="async" width="360" height="736"><figcaption>Link sent. The branch ends here instead of dropping the user.</figcaption></figure>
-<figure class="shot"><img src="confirm%20kata%20sandi%20baru.png" alt="New password screen with two password fields and a submit button" loading="lazy" decoding="async" width="360" height="736"><figcaption>New password, entered twice. The second field is the whole point.</figcaption></figure>
-<figure class="shot"><img src="kata%20sandi%20baru%20selesai.png" alt="Confirmation card reading Kata Sandi Berhasil Diubah with one button back to the home page" loading="lazy" decoding="async" width="360" height="736"><figcaption>Changed. One way forward, and no way to skip it.</figcaption></figure>
+<figure class="shot"><img src="Splash%20Screen.png" alt="Layar splash: foto ruang tamu gelap dengan tulisan Configure Your Moments" loading="lazy" decoding="async" width="360" height="736"><figcaption>Kalimatnya mendarat sebelum aplikasinya. Tanpa animasi logo, tanpa spinner.</figcaption></figure>
+<figure class="shot"><img src="Splash%20Screen%20-%20Loading.png" alt="Layar splash yang sama dengan indikator memuat di bawah tulisan" loading="lazy" decoding="async" width="360" height="736"><figcaption>Frame yang sama, begitu pemeriksaan sesi dimulai. Penantiannya terlihat, bukan tersirat.</figcaption></figure>
+<figure class="shot"><img src="Login.png" alt="Layar login: kolom email dan kata sandi, tombol Log In, serta tautan untuk membuat akun atau mengatur ulang kata sandi" loading="lazy" decoding="async" width="360" height="736"><figcaption>Login. Kedua jalan keluar ada di layar, tidak terkubur di balik tautan.</figcaption></figure>
+<figure class="shot"><img src="Buat%20akun%20baru.png" alt="Layar daftar dengan empat kolom: telepon atau email, kata sandi, nama lengkap, nama pengguna, dan tombol Daftar" loading="lazy" decoding="async" width="360" height="736"><figcaption>Daftar. Empat kolom, dan tombolnya tetap nonaktif sampai semuanya terisi.</figcaption></figure>
+<figure class="shot"><img src="Selesai%20Buat%20akun%20baru.png" alt="Kartu konfirmasi di atas layar daftar yang diredupkan, bertuliskan Selesai Membuat Akun" loading="lazy" decoding="async" width="360" height="736"><figcaption>Akun dibuat — dan pemberitahuan kedua yang menyuruh memeriksa kotak masuk.</figcaption></figure>
+<figure class="shot"><img src="Lupa%20kata%20sandi.png" alt="Layar lupa kata sandi: kolom email atau telepon, tombol kirim tautan, dan alternatif kode QR" loading="lazy" decoding="async" width="360" height="736"><figcaption>Lupa kata sandi, dengan jalur QR untuk orang yang tidak pernah menyiapkan email.</figcaption></figure>
+<figure class="shot"><img src="Selesai%20Lupa%20kata%20sandi.png" alt="Kartu konfirmasi bertuliskan Tautan Berhasil Dikirim di atas layar reset yang diredupkan" loading="lazy" decoding="async" width="360" height="736"><figcaption>Tautan terkirim. Cabangnya berakhir di sini, bukan menjatuhkan penggunanya.</figcaption></figure>
+<figure class="shot"><img src="confirm%20kata%20sandi%20baru.png" alt="Layar kata sandi baru dengan dua kolom kata sandi dan tombol kirim" loading="lazy" decoding="async" width="360" height="736"><figcaption>Kata sandi baru, dimasukkan dua kali. Kolom kedua itulah intinya.</figcaption></figure>
+<figure class="shot"><img src="kata%20sandi%20baru%20selesai.png" alt="Kartu konfirmasi bertuliskan Kata Sandi Berhasil Diubah dengan satu tombol kembali ke beranda" loading="lazy" decoding="async" width="360" height="736"><figcaption>Berubah. Satu jalan ke depan, dan tidak ada jalan untuk melewatinya.</figcaption></figure>
 </div>
 
-<h3>Home &amp; status <span>7 frames</span></h3>
+<h3>Beranda &amp; status <span>7 frame</span></h3>
 <div class="shots">
-<figure class="shot"><img src="home%20screen.png" alt="Home screen greeting Hi Adit with Door Status and SmartPlug Power tiles, Tank Generator and Generator Water cards, and an Add Device tile" loading="lazy" decoding="async" width="360" height="736"><figcaption>Home. Two tiles on top, two generators below, one way to add more.</figcaption></figure>
-<figure class="shot"><img src="ms%20screen.png" alt="Messages feed with colour-coded rows for tank levels, surface water, door state and plug power, each with a timestamp" loading="lazy" decoding="async" width="360" height="736"><figcaption>Messages. The severity colours live here, not on the home tiles.</figcaption></figure>
-<figure class="shot"><img src="pr%20screen.png" alt="Profile screen with avatar, username, email, and four read-only detail rows above an Edit button" loading="lazy" decoding="async" width="360" height="736"><figcaption>Profile. Four fields, read-only until you press Edit.</figcaption></figure>
-<figure class="shot"><img src="edit%20pr%20screen.png" alt="Edit profile screen with the same four fields unlocked and a Save button" loading="lazy" decoding="async" width="360" height="736"><figcaption>Edit. The same screen with the fields unlocked.</figcaption></figure>
-<figure class="shot"><img src="edit%20pr%20screen%202.png" alt="Save confirmation card over a dimmed profile screen" loading="lazy" decoding="async" width="360" height="736"><figcaption>Saved — the modal that stops a second tap from doing anything.</figcaption></figure>
-<figure class="shot"><img src="info%20sistem1%20screen.png" alt="Tank Generator detail showing Tank 1 at 22 percent and Tank 2 at 50 percent as circular gauges, with mode tabs below" loading="lazy" decoding="async" width="360" height="736"><figcaption>Tank Generator. Two tanks, two numbers, mode tabs underneath.</figcaption></figure>
-<figure class="shot"><img src="info%20sistem2%20screen.png" alt="Generator Water detail showing Tank 1 at 50 percent with the same layout and mode tabs" loading="lazy" decoding="async" width="360" height="736"><figcaption>Generator Water. Same layout, one value — because it is one tank.</figcaption></figure>
+<figure class="shot"><img src="home%20screen.png" alt="Layar beranda menyapa Hi Adit dengan kotak Door Status dan SmartPlug Power, kartu Tank Generator dan Generator Water, serta kotak Add Device" loading="lazy" decoding="async" width="360" height="736"><figcaption>Beranda. Dua kotak di atas, dua generator di bawah, satu cara menambah.</figcaption></figure>
+<figure class="shot"><img src="ms%20screen.png" alt="Umpan Messages dengan baris berwarna untuk ketinggian tangki, permukaan air, keadaan pintu dan daya colokan, masing-masing dengan stempel waktu" loading="lazy" decoding="async" width="360" height="736"><figcaption>Messages. Warna tingkat keparahan tinggal di sini, bukan di kotak beranda.</figcaption></figure>
+<figure class="shot"><img src="pr%20screen.png" alt="Layar profil dengan avatar, nama pengguna, email, dan empat baris detail hanya-baca di atas tombol Edit" loading="lazy" decoding="async" width="360" height="736"><figcaption>Profil. Empat kolom, hanya-baca sampai Anda menekan Edit.</figcaption></figure>
+<figure class="shot"><img src="edit%20pr%20screen.png" alt="Layar edit profil dengan empat kolom yang sama sudah terbuka dan tombol Save" loading="lazy" decoding="async" width="360" height="736"><figcaption>Edit. Layar yang sama dengan kolom yang sudah terbuka.</figcaption></figure>
+<figure class="shot"><img src="edit%20pr%20screen%202.png" alt="Kartu konfirmasi simpan di atas layar profil yang diredupkan" loading="lazy" decoding="async" width="360" height="736"><figcaption>Tersimpan — modal yang mencegah ketukan kedua melakukan apa pun.</figcaption></figure>
+<figure class="shot"><img src="info%20sistem1%20screen.png" alt="Detail Tank Generator menampilkan Tank 1 pada 22 persen dan Tank 2 pada 50 persen sebagai pengukur melingkar, dengan tab mode di bawahnya" loading="lazy" decoding="async" width="360" height="736"><figcaption>Tank Generator. Dua tangki, dua angka, tab mode di bawahnya.</figcaption></figure>
+<figure class="shot"><img src="info%20sistem2%20screen.png" alt="Detail Generator Water menampilkan Tank 1 pada 50 persen dengan tata letak yang sama dan tab mode" loading="lazy" decoding="async" width="360" height="736"><figcaption>Generator Water. Tata letak sama, satu nilai — karena tangkinya hanya satu.</figcaption></figure>
 </div>
 
-<h3>Device pairing <span>5 frames</span></h3>
+<h3>Pemasangan perangkat <span>5 frame</span></h3>
 <div class="shots">
-<figure class="shot"><img src="klik%20add%20device.png" alt="Add Device screen with a light bulb illustration, a Scan Code button and a Connect via WiFi or Bluetooth option" loading="lazy" decoding="async" width="360" height="736"><figcaption>The entry point. Scan a code, or connect over the radio.</figcaption></figure>
-<figure class="shot"><img src="add%20devices.png" alt="Device found screen showing a light bulb and an Add Device button over the dimmed home screen" loading="lazy" decoding="async" width="360" height="736"><figcaption>The device found. One result, so there is nothing to choose.</figcaption></figure>
-<figure class="shot"><img src="add%20devices%201.png" alt="Light Name screen with a text field reading Generator Water 2 and a Continue button" loading="lazy" decoding="async" width="360" height="736"><figcaption>Naming it — Generator Water 2, not "Device 3".</figcaption></figure>
-<figure class="shot"><img src="add%20devices%202.png" alt="Confirmation card reading Light Added to Masterbed with Done and View Device buttons" loading="lazy" decoding="async" width="360" height="736"><figcaption>Added to "Masterbed". The confirmation names the room.</figcaption></figure>
-<figure class="shot"><img src="add%20devices%203.png" alt="Home screen again with the newly added Generator Water 2 card visible in the list" loading="lazy" decoding="async" width="360" height="736"><figcaption>Back on home, with the new device in the list. The loop closes.</figcaption></figure>
+<figure class="shot"><img src="klik%20add%20device.png" alt="Layar Add Device dengan ilustrasi bohlam, tombol Scan Code dan opsi Connect via WiFi or Bluetooth" loading="lazy" decoding="async" width="360" height="736"><figcaption>Titik masuknya. Pindai kode, atau sambungkan lewat radio.</figcaption></figure>
+<figure class="shot"><img src="add%20devices.png" alt="Layar perangkat ditemukan menampilkan bohlam dan tombol Add Device di atas layar beranda yang diredupkan" loading="lazy" decoding="async" width="360" height="736"><figcaption>Perangkatnya ditemukan. Satu hasil, jadi tidak ada yang perlu dipilih.</figcaption></figure>
+<figure class="shot"><img src="add%20devices%201.png" alt="Layar Light Name dengan kolom teks bertuliskan Generator Water 2 dan tombol Continue" loading="lazy" decoding="async" width="360" height="736"><figcaption>Memberinya nama — Generator Water 2, bukan "Device 3".</figcaption></figure>
+<figure class="shot"><img src="add%20devices%202.png" alt="Kartu konfirmasi bertuliskan Light Added to Masterbed dengan tombol Done dan View Device" loading="lazy" decoding="async" width="360" height="736"><figcaption>Ditambahkan ke "Masterbed". Konfirmasinya menyebut ruangannya.</figcaption></figure>
+<figure class="shot"><img src="add%20devices%203.png" alt="Layar beranda lagi dengan kartu Generator Water 2 yang baru ditambahkan terlihat di daftar" loading="lazy" decoding="async" width="360" height="736"><figcaption>Kembali di beranda, dengan perangkat baru di daftar. Lingkarannya menutup.</figcaption></figure>
 </div>
 
-<h3>Settings <span>4 frames</span></h3>
+<h3>Pengaturan <span>4 frame</span></h3>
 <div class="shots">
-<figure class="shot"><img src="st%20screen.png" alt="Settings screen with four rows: Devices, Tutorial, Assistance and Logout" loading="lazy" decoding="async" width="360" height="736"><figcaption>Settings. Four rows, four destinations, no nesting.</figcaption></figure>
-<figure class="shot"><img src="device%20screen.png" alt="Setup Devices screen listing Tank Generator, Surface Generator Water and another device, each with an on-off switch" loading="lazy" decoding="async" width="360" height="736"><figcaption>Setup Devices. Each device carries its own switch.</figcaption></figure>
-<figure class="shot"><img src="assistance%20screen.png" alt="Assistance screen with service data, a contact centre number and a WhatsApp number" loading="lazy" decoding="async" width="360" height="736"><figcaption>Assistance. Service data and three ways to reach a human.</figcaption></figure>
-<figure class="shot"><img src="logout%20screen.png" alt="Log out confirmation card over a dimmed settings screen with Cancel and Log out buttons" loading="lazy" decoding="async" width="360" height="736"><figcaption>Logout behind a confirm. Cancel on the left, the destructive one on the right.</figcaption></figure>
+<figure class="shot"><img src="st%20screen.png" alt="Layar pengaturan dengan empat baris: Devices, Tutorial, Assistance dan Logout" loading="lazy" decoding="async" width="360" height="736"><figcaption>Pengaturan. Empat baris, empat tujuan, tanpa sarang.</figcaption></figure>
+<figure class="shot"><img src="device%20screen.png" alt="Layar Setup Devices mendaftar Tank Generator, Surface Generator Water dan perangkat lain, masing-masing dengan sakelar nyala-mati" loading="lazy" decoding="async" width="360" height="736"><figcaption>Setup Devices. Setiap perangkat membawa sakelarnya sendiri.</figcaption></figure>
+<figure class="shot"><img src="assistance%20screen.png" alt="Layar Assistance dengan data servis, nomor pusat kontak dan nomor WhatsApp" loading="lazy" decoding="async" width="360" height="736"><figcaption>Assistance. Data servis dan tiga cara menghubungi manusia.</figcaption></figure>
+<figure class="shot"><img src="logout%20screen.png" alt="Kartu konfirmasi keluar di atas layar pengaturan yang diredupkan dengan tombol Cancel dan Log out" loading="lazy" decoding="async" width="360" height="736"><figcaption>Logout di balik konfirmasi. Cancel di kiri, yang destruktif di kanan.</figcaption></figure>
 </div>
 
 </div>
-<h3>What the home screen does</h3>
-<p>The home screen is where the two surfaces meet, so it's the one worth describing — and the one place where I departed from the panel instead of copying it.</p>
+<h3>Apa yang dilakukan layar beranda</h3>
+<p>Layar beranda adalah tempat kedua permukaan bertemu, jadi layar inilah yang layak dijelaskan — dan satu-satunya tempat saya menyimpang dari panel alih-alih menyalinnya.</p>
 <ul>
-<li><strong>The severity colour moved into the event feed.</strong> On the panel the colour lives on the status card, because the card <em>is</em> the status. On the phone the cards are device tiles — each one named, each one with a switch — so severity would have nowhere to sit. It sits on the Messages list instead: Tank 1 at 20% and Tank 2 at 15% are red, Surface Water at 75% is green, the closed door and the 10 W plug are amber. Same principle as <em>Potensi Bencana</em>, moved to the place where a person is actually scanning for what went wrong.</li>
-<li><strong>Every message carries its own timestamp.</strong> "Apr 22, 2025, 15:25:00" under each entry in the feed. Out of the room, a value without a time is a guess, and the panel has no such problem because you can see whether it is raining.</li>
-<li><strong>One control, styled like the panel's.</strong> The Tank Generator and Generator Water cards carry the same toggle as the panel's pump switch, with the same on/off affordance — so learning one teaches the other.</li>
-<li><strong>Add Device is a permanent card.</strong> The empty slot is always visible rather than hidden in a menu, because the first thing a new owner does is pair something.</li>
-<li><strong>The event feed is the panel's missing feature.</strong> Messages lists exactly what the panel cannot: "Tank 1 Water Level is 20%", "Door is closed", "Smart Plug Power is 10 W", each with a timestamp. This is the alerting path I flagged as undesigned on the panel, and it exists here.</li>
+<li><strong>Warna tingkat keparahan pindah ke umpan peristiwa.</strong> Di panel, warna tinggal di kartu status, karena kartunya <em>adalah</em> statusnya. Di ponsel, kartunya adalah kotak perangkat — masing-masing bernama, masing-masing bersakelar — sehingga keparahan tidak punya tempat duduk. Ia duduk di daftar Messages: Tank 1 pada 20% dan Tank 2 pada 15% berwarna merah, Surface Water pada 75% hijau, pintu tertutup dan colokan 10 W berwarna kuning. Prinsip yang sama dengan <em>Potensi Bencana</em>, dipindahkan ke tempat orang benar-benar memindai apa yang salah.</li>
+<li><strong>Setiap pesan membawa stempel waktunya sendiri.</strong> "Apr 22, 2025, 15:25:00" di bawah setiap entri di umpan. Di luar ruangan, nilai tanpa waktu hanyalah tebakan, dan panel tidak punya masalah itu karena Anda bisa melihat sendiri apakah sedang hujan.</li>
+<li><strong>Satu kontrol, bergaya seperti milik panel.</strong> Kartu Tank Generator dan Generator Water membawa sakelar yang sama dengan sakelar pompa di panel, dengan perilaku nyala/mati yang sama — jadi mempelajari satu berarti mempelajari yang lain.</li>
+<li><strong>Add Device adalah kartu permanen.</strong> Slot kosongnya selalu terlihat alih-alih disembunyikan di dalam menu, karena hal pertama yang dilakukan pemilik baru adalah memasangkan sesuatu.</li>
+<li><strong>Umpan peristiwa adalah fitur yang hilang dari panel.</strong> Messages mendaftar persis apa yang tidak bisa dilakukan panel: "Tank 1 Water Level is 20%", "Door is closed", "Smart Plug Power is 10 W", masing-masing dengan stempel waktu. Inilah jalur peringatan yang saya tandai belum dirancang di panel, dan di sini ia ada.</li>
 </ul>
 
-<h3>Design decisions shared with the panel</h3>
+<h3>Keputusan desain yang dibagi dengan panel</h3>
 <table>
 <thead>
-<tr><th>Decision</th><th>On the panel</th><th>In the app</th></tr>
+<tr><th>Keputusan</th><th>Di panel</th><th>Di aplikasi</th></tr>
 </thead>
 <tbody>
-<tr><td>How status is encoded</td><td data-label="On the panel">Word + colour + icon, on the status card itself</td><td data-label="In the app">Colour-tinted rows in the event feed, each with a value and a timestamp</td></tr>
-<tr><td>Primary action</td><td data-label="On the panel">The pump toggle, isolated in a dark card</td><td data-label="In the app">The same toggle, same shape, same placement on the device card</td></tr>
-<tr><td>Destructive actions</td><td data-label="On the panel">None on the panel, by design</td><td data-label="In the app">Logout is the only one, and it gets a modal with Batal / Log out rather than a single button</td></tr>
-<tr><td>Dark mode</td><td data-label="On the panel">Not applicable — always-on wall display</td><td data-label="In the app">Not designed. All 25 frames are light; a dark variant for a phone used at night is the obvious next pass and is not in this set.</td></tr>
+<tr><td>Bagaimana status dikodekan</td><td data-label="Di panel">Kata + warna + ikon, pada kartu status itu sendiri</td><td data-label="Di aplikasi">Baris berwarna di umpan peristiwa, masing-masing dengan nilai dan stempel waktu</td></tr>
+<tr><td>Tindakan utama</td><td data-label="Di panel">Sakelar pompa, diisolasi dalam kartu gelap</td><td data-label="Di aplikasi">Sakelar yang sama, bentuk sama, penempatan sama di kartu perangkat</td></tr>
+<tr><td>Tindakan destruktif</td><td data-label="Di panel">Tidak ada di panel, dan itu memang disengaja</td><td data-label="Di aplikasi">Hanya logout, dan ia mendapat modal dengan Batal / Log out alih-alih satu tombol</td></tr>
+<tr><td>Mode gelap</td><td data-label="Di panel">Tidak berlaku — layar dinding yang selalu menyala</td><td data-label="Di aplikasi">Tidak dirancang. Seluruh 25 frame terang; varian gelap untuk ponsel yang dipakai malam hari adalah tahap berikutnya yang jelas dan tidak ada di set ini.</td></tr>
 </tbody>
 </table>
 
-<h3>What I'd fix in the app</h3>
+<h3>Yang akan saya perbaiki di aplikasi</h3>
 <ul>
-<li><strong>The language is mixed the same way the panel's is.</strong> The account flow is Indonesian — <em>Buat akun</em>, <em>Lupa kata sandi</em>, <em>Konfirmasi kata sandi baru</em> — but the sign-up screen is titled <em>Sign up</em>, every device card reads in English, and the timestamps are English. It's the same defect as the <em>EN</em> pill on the panel, and the same fix: pick one language per build.</li>
-<li><strong>Nothing on the home screen says how old the data is when the link is down.</strong> Every card shows a timestamp, but a stale card and a live card look identical. A disconnected state — greyed card, "last seen 4 h ago" — is the missing state.</li>
-<li><strong>There's no history screen.</strong> The messages list is an event log, not a trend. A tank level over a week is what tells you a float sensor is drifting, and that screen doesn't exist yet.</li>
-<li><strong>The app monitors devices the panel does not.</strong> Home has cards for a door sensor and a smart plug; the panel only knows two tanks and the porch. Either those devices exist and the panel should show them, or they do not and the app is advertising hardware the system cannot talk to. I would settle that before the app ships, because it is the difference between a companion and a second product.</li>
-<li><strong>The app and the panel have no shared token file.</strong> The colours match because I matched them by eye. They should come from one source, and that's the first thing I'd set up if this went past a design exercise.</li>
+<li><strong>Bahasanya tercampur dengan cara yang sama seperti di panel.</strong> Alur akun berbahasa Indonesia — <em>Buat akun</em>, <em>Lupa kata sandi</em>, <em>Konfirmasi kata sandi baru</em> — tetapi layar pendaftaran berjudul <em>Sign up</em>, setiap kartu perangkat berbahasa Inggris, dan stempel waktunya bahasa Inggris. Cacatnya sama dengan pil <em>EN</em> di panel, dan perbaikannya juga sama: pilih satu bahasa per build.</li>
+<li><strong>Tidak ada yang di layar beranda yang menyebut seberapa tua datanya saat koneksi putus.</strong> Setiap kartu menampilkan stempel waktu, tetapi kartu basi dan kartu hidup terlihat identik. Keadaan terputus — kartu dikelabukan, "terakhir terlihat 4 jam lalu" — adalah keadaan yang hilang.</li>
+<li><strong>Tidak ada layar riwayat.</strong> Daftar pesan adalah log peristiwa, bukan tren. Ketinggian tangki selama sepekan itulah yang memberi tahu Anda sensor pelampung mulai melenceng, dan layar itu belum ada.</li>
+<li><strong>Aplikasi memantau perangkat yang tidak dipantau panel.</strong> Beranda punya kartu untuk sensor pintu dan colokan pintar; panel hanya mengenal dua tangki dan teras. Entah perangkat itu ada dan panel seharusnya menampilkannya, atau tidak ada dan aplikasinya mengiklankan perangkat keras yang tidak bisa diajak bicara oleh sistem. Saya akan menyelesaikan itu sebelum aplikasinya dirilis, karena inilah bedanya antara pendamping dan produk kedua.</li>
+<li><strong>Aplikasi dan panel tidak punya file token bersama.</strong> Warnanya cocok karena saya mencocokkannya dengan mata. Seharusnya keduanya berasal dari satu sumber, dan itu hal pertama yang akan saya siapkan kalau ini berlanjut melewati sekadar latihan desain.</li>
 </ul>
 
-<h2>Design source</h2>
-<p>The mobile app lives in one Figma file — all 25 screens across the four flows, with the frames grouped by flow. The panel screens were built directly in LVGL, matching the same colours and type by hand; the photographs further up are the shipped device.</p>
-<p><a href="https://www.figma.com/design/lLYzoJ6J6dJGvzR4LiiV3d/Mobile-Apps-Smart-Home-Asisstant?node-id=304-248" rel="noopener">Open the Figma file — Mobile Apps Smart Home Assistant →</a></p>
-<p>The file is view-only for anyone with the link. It opens on the full canvas; the four flows read left to right, top to bottom, and every frame in this set is reproduced above.</p>
-<h2>Conclusion</h2>
-<p>Every decision on the panel traces back to a single fact about two people who were never going to open an app: the always-on display, the two-button menu, the oversized switch, the verdict instead of a graph.</p>
-<p>And every decision on the app traces back to the opposite fact — that the panel only works when someone is standing in front of it. The app is what the system looks like from outside the house: same status words, same colours, same order, so a condition learned on the wall reads identically on a phone held in a queue somewhere.</p>
-<p>It would have been faster to design only the app, and it would have been an unused app. The hardest constraint in this project was never the sensors or the radio — it was designing for people who did not ask for a smart home and do not want one. They want the porch dry and the tanks full. The app exists so that I, and whoever maintains this after me, can check on it without becoming the third person who has to walk outside.</p>
-<p>The interfaces are the part I designed, and they are the part that decides whether any of the rest of it gets used.</p>
+<h2>Sumber desain</h2>
+<p>Aplikasi selulernya ada dalam satu file Figma — seluruh 25 layar dalam empat alur, dengan frame dikelompokkan menurut alur. Layar panel dibangun langsung di LVGL, mencocokkan warna dan tipografi yang sama dengan tangan; foto-foto di atas adalah perangkat yang sudah dirilis.</p>
+<p><a href="https://www.figma.com/design/lLYzoJ6J6dJGvzR4LiiV3d/Mobile-Apps-Smart-Home-Asisstant?node-id=304-248" rel="noopener">Buka file Figma — Mobile Apps Smart Home Assistant →</a></p>
+<p>File itu hanya bisa dilihat oleh siapa pun yang punya tautannya. Ia terbuka pada kanvas penuh; keempat alur dibaca dari kiri ke kanan, atas ke bawah, dan setiap frame di set ini ditampilkan di atas.</p>
+<h2>Kesimpulan</h2>
+<p>Setiap keputusan di panel berpangkal pada satu fakta tentang dua orang yang tidak akan pernah membuka aplikasi: layar yang selalu menyala, menu dua tombol, sakelar besar, putusan alih-alih grafik.</p>
+<p>Dan setiap keputusan di aplikasi berpangkal pada fakta sebaliknya — bahwa panel hanya bekerja saat seseorang berdiri di depannya. Aplikasi adalah wujud sistem ini dari luar rumah: kata status yang sama, warna yang sama, urutan yang sama, sehingga kondisi yang dipelajari di dinding terbaca identik di ponsel yang digenggam di suatu antrean.</p>
+<p>Merancang aplikasinya saja akan lebih cepat, dan hasilnya akan jadi aplikasi yang tidak dipakai. Batasan tersulit dalam proyek ini tidak pernah soal sensor atau radio — melainkan merancang untuk orang yang tidak meminta rumah pintar dan tidak menginginkannya. Mereka ingin terasnya kering dan tangkinya penuh. Aplikasi ini ada supaya saya, dan siapa pun yang merawatnya setelah saya, bisa memeriksanya tanpa menjadi orang ketiga yang harus berjalan keluar.</p>
+<p>Antarmukanya adalah bagian yang saya rancang, dan itulah bagian yang menentukan apakah sisa pekerjaan lainnya akan terpakai.</p>
 <hr />
 </article><div class="tags">UI/UX Design, Embedded UI, Mobile App Design, LVGL, Information Design, ESP32-P4, Figma</div>
 <footer class="site"><div class="in">
-  <div><div style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px">Want the full story?</div>
-  <div style="opacity:.85">Happy to talk about any of this — the parts that worked and the parts that didn't.</div></div>
+  <div><div style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px">Ingin cerita lengkapnya?</div>
+  <div style="opacity:.85">Senang membicarakannya — bagian yang berhasil maupun yang tidak.</div></div>
   <a class="cta" href="mailto:adhilmy159@gmail.com">adhilmy159@gmail.com</a>
 </div></footer>
 </body></html>

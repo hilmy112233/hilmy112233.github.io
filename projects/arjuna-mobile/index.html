@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Field-Ready Inventory Tracking with Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="Developing Arjuna Mobile at PT Lattice Teknologi Mandiri: responsive cross-device layout, Provider state management, and real-time optical barcode scanning for enterprise operations.">
-<meta property="og:title" content="Field-Ready Inventory Tracking with Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="Developing Arjuna Mobile at PT Lattice Teknologi Mandiri: responsive cross-device layout, Provider state management, and real-time optical barcode scanning for enterprise operations.">
+<title>Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan</title>
+<meta name="description" content="Mengembangkan Arjuna Mobile di PT Lattice Teknologi Mandiri: layout responsif lintas perangkat, manajemen state Provider, dan pemindaian barcode optik real-time untuk operasional enterprise.">
+<meta property="og:title" content="Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan">
+<meta property="og:description" content="Mengembangkan Arjuna Mobile di PT Lattice Teknologi Mandiri: layout responsif lintas perangkat, manajemen state Provider, dan pemindaian barcode optik real-time untuk operasional enterprise.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -53,82 +53,82 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <meta property="og:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — IoT and embedded engineer, mobile developer, certified system analyst">
+<meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — insinyur IoT dan embedded, pengembang mobile, system analyst bersertifikat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Field-Ready Inventory Tracking with Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan">
+<meta name="twitter:title" content="Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan">
 <meta name="twitter:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/og-card.png">
 </head><body>
 <div class="bar"><header class="site"><a class="nm" href="../../index.html">Hilmy Abdurrahman Darmawan</a>
-<nav><a href="../../projects.html">← All projects</a><a href="../../index.html#work">Journey</a><a href="../../index.html#contact">Contact</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>CV</a></nav></header></div>
+<nav><a href="../../projects.html">← Semua proyek</a><a href="../../index.html#work">Perjalanan</a><a href="../../index.html#contact">Kontak</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>CV</a></nav></header></div>
 <div class="masthead">
-<p class="eyebrow">Enterprise Mobile Development · Internship</p>
-<h1 class="title">Field-Ready Inventory Tracking with Flutter & Clean Architecture</h1>
-<p class="deck">Engineering the Arjuna Mobile enterprise app at PT Lattice Teknologi Mandiri: modular state management with Provider, optical barcode scanning, and RESTful synchronizations.</p>
+<p class="eyebrow">Pengembangan Mobile Enterprise · Magang</p>
+<h1 class="title">Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture</h1>
+<p class="deck">Membangun aplikasi enterprise Arjuna Mobile di PT Lattice Teknologi Mandiri: manajemen state modular dengan Provider, pemindaian barcode optik, dan sinkronisasi RESTful.</p>
 </div>
 <div class="summary"><div class="box">
-<div><b>Problem</b><p>Field warehouse officers needed an intuitive, resilient mobile application to track and verify physical goods on-site across diverse Android devices, replacing cumbersome paper records and slow manual lookups.</p></div>
-<div><b>What I built</b><p>Frontend Mobile Developer for Arjuna Mobile using Flutter and Dart. Implemented clean modular architecture, Provider state management, high-speed optical barcode/QR scanning with mobile_scanner, and token-based RESTful API service integration.</p></div>
-<div><b>Result</b><p>Delivered a fluid, responsive client application tested across diverse Android screen densities, accelerating on-site item verification and ensuring zero state mutation conflicts.</p></div>
+<div><b>Masalahnya</b><p>Petugas gudang lapangan butuh aplikasi mobile yang intuitif dan tahan gangguan untuk melacak serta memverifikasi barang fisik di lokasi pada berbagai perangkat Android, menggantikan catatan kertas yang merepotkan dan pencarian manual yang lambat.</p></div>
+<div><b>Yang saya kerjakan</b><p>Frontend Mobile Developer untuk Arjuna Mobile memakai Flutter dan Dart. Menerapkan arsitektur modular yang bersih, manajemen state Provider, pemindaian barcode/QR optik berkecepatan tinggi dengan mobile_scanner, dan integrasi layanan API RESTful berbasis token.</p></div>
+<div><b>Hasilnya</b><p>Menghasilkan aplikasi klien yang mulus dan responsif, diuji pada berbagai kerapatan layar Android, mempercepat verifikasi barang di lokasi dan memastikan nol konflik mutasi state.</p></div>
 </div></div>
 <article>
 <hr />
-<h2>Background</h2>
-<p>In logistics and enterprise asset management, efficiency depends on how fast on-site personnel can verify physical inventory against centralized databases. Manual data entry or sluggish interfaces cause backlogs, mismatch errors, and operator fatigue in busy warehouse environments.</p>
-<p>During my internship at <strong>Leapfactor – PT Lattice Teknologi Mandiri</strong> (Bandung, Indonesia), I joined the mobile development team to build <strong>Arjuna Mobile</strong>, an enterprise Android application engineered to make item tracking, asset verification, and inventory status mutations fast, intuitive, and error-proof.</p>
+<h2>Latar Belakang</h2>
+<p>Dalam logistik dan manajemen aset enterprise, efisiensi bergantung pada seberapa cepat petugas lapangan bisa memverifikasi inventaris fisik terhadap database terpusat. Entri data manual atau antarmuka yang lambat menyebabkan penumpukan pekerjaan, kesalahan ketidakcocokan, dan kelelahan operator di lingkungan gudang yang sibuk.</p>
+<p>Selama magang di <strong>Leapfactor – PT Lattice Teknologi Mandiri</strong> (Bandung, Indonesia), saya bergabung dengan tim pengembangan mobile untuk membangun <strong>Arjuna Mobile</strong>, aplikasi Android enterprise yang dirancang agar pelacakan barang, verifikasi aset, dan mutasi status inventaris menjadi cepat, intuitif, dan minim kesalahan.</p>
 
-<h2>My Role</h2>
+<h2>Peran Saya</h2>
 <ul>
-<li><strong>Hilmy Abdurrahman Darmawan</strong> — Frontend Mobile Developer (Kerja Praktek / Intern)</li>
-<li><strong>Company:</strong> Leapfactor – PT Lattice Teknologi Mandiri (Agustus 2025 – Januari 2026)</li>
+<li><strong>Hilmy Abdurrahman Darmawan</strong> — Frontend Mobile Developer (Kerja Praktek / Magang)</li>
+<li><strong>Perusahaan:</strong> Leapfactor – PT Lattice Teknologi Mandiri (Agustus 2025 – Januari 2026)</li>
 </ul>
-<p>I worked within an engineering team applying the Waterfall software development methodology. My primary responsibilities encompassed UI presentation implementation from Figma designs, reactive state management, camera hardware integration for scanning, and REST API consumption.</p>
+<p>Saya bekerja dalam tim engineering yang memakai metodologi pengembangan perangkat lunak Waterfall. Tanggung jawab utama saya mencakup implementasi presentasi UI dari desain Figma, manajemen state reaktif, integrasi hardware kamera untuk pemindaian, dan konsumsi REST API.</p>
 
-<h2>Architecture & State Management</h2>
-<p>To ensure long-term maintainability and prevent spaghetti code, the codebase adhered to modular Clean Architecture principles, clearly delineating layers:</p>
+<h2>Arsitektur & Manajemen State</h2>
+<p>Untuk memastikan kemudahan perawatan jangka panjang dan mencegah spaghetti code, basis kode mengikuti prinsip Clean Architecture modular dengan lapisan yang dipisahkan jelas:</p>
 <ul>
-<li><strong>Presentation Layer:</strong> Modular Flutter widgets, custom design system components, themes, and responsive layout wrappers.</li>
-<li><strong>State Management (Provider):</strong> Managed reactive state across the app lifecycle. Separated global state (authentication tokens, user session profile) from scoped feature state (item search filters, scanned cart items, paginated inventory lists).</li>
-<li><strong>Data & Service Layer:</strong> Encapsulated RESTful HTTP communication, request/response serialization, authorization interceptors, and error handling strategies.</li>
-</ul>
-<figure>
-<img src="arjuna-1-architecture.svg" alt="Layered architecture diagram: presentation widgets, Provider state management with AuthProvider and InventoryProvider, a data and service layer with ApiClient, JWT interceptor and DTO models, sitting above the enterprise REST backend." width="880" height="516" loading="lazy" decoding="async">
-<figcaption>Layer boundaries in Arjuna Mobile. Each layer only talks to its immediate neighbour — widgets never build URLs, providers never parse JSON.</figcaption>
-</figure>
-
-<h2>High-Speed Optical Barcode & QR Scanning</h2>
-<p>A central requirement for Arjuna Mobile was reliable barcode and QR code recognition in demanding conditions—dim lighting, dirty barcodes, and quick succession scans.</p>
-<p>I integrated and tuned the <code>mobile_scanner</code> library:</p>
-<ul>
-<li>Configured camera controller lifecycle hooks to release native camera hardware when navigating away, preventing memory leaks and battery drain.</li>
-<li>Added real-time feedback loops: audible sound confirm, haptic vibration, and visual bounding box overlays when a target asset code is detected.</li>
-<li>Implemented debouncing logic to prevent duplicate triggering when a worker hovers the camera over the same barcode.</li>
+<li><strong>Lapisan Presentasi:</strong> Widget Flutter modular, komponen design system kustom, tema, dan wrapper layout responsif.</li>
+<li><strong>Manajemen State (Provider):</strong> Mengelola state reaktif sepanjang siklus hidup aplikasi. Memisahkan state global (token autentikasi, profil sesi pengguna) dari state fitur terbatas (filter pencarian barang, item keranjang yang sudah dipindai, daftar inventaris berhalaman).</li>
+<li><strong>Lapisan Data & Layanan:</strong> Mengenkapsulasi komunikasi HTTP RESTful, serialisasi request/response, interceptor otorisasi, dan strategi penanganan error.</li>
 </ul>
 <figure>
-<img src="arjuna-2-scan-flow.svg" alt="Scan loop diagram from idle to camera stream, decode frame, code matched, a highlighted 1.5 second debounce window, and haptic confirmation before the API mutation." width="880" height="316" loading="lazy" decoding="async">
-<figcaption>One scan-to-record round trip, including the two guardrails — debounce and controller disposal — that keep field operators from corrupting the cart.</figcaption>
+<img src="arjuna-1-architecture.svg" alt="Diagram arsitektur berlapis: widget presentasi, manajemen state Provider dengan AuthProvider dan InventoryProvider, lapisan data dan layanan dengan ApiClient, interceptor JWT dan model DTO, berada di atas backend REST enterprise." width="880" height="516" loading="lazy" decoding="async">
+<figcaption>Batas lapisan di Arjuna Mobile. Tiap lapisan hanya bicara dengan tetangga terdekatnya — widget tidak pernah menyusun URL, provider tidak pernah mem-parsing JSON.</figcaption>
 </figure>
 
-<h2>API Integration & Network Resilience</h2>
-<p>Arjuna Mobile communicates with enterprise backend servers through secure RESTful endpoints:</p>
+<h2>Pemindaian Barcode & QR Optik Berkecepatan Tinggi</h2>
+<p>Kebutuhan utama Arjuna Mobile adalah pengenalan barcode dan kode QR yang andal dalam kondisi menantang—pencahayaan redup, barcode kotor, dan pemindaian beruntun cepat.</p>
+<p>Saya mengintegrasikan dan menyetel library <code>mobile_scanner</code>:</p>
 <ul>
-<li><strong>Token Authentication:</strong> Seamless storage of JWT tokens in secure storage, with automatic session expiration detection and login redirect.</li>
-<li><strong>Data Mutation & Validation:</strong> Real-time item status transitions (e.g. Received, In-Transit, Audited) with optimistic UI updates and clear error fallbacks if connection drops.</li>
-<li><strong>Responsive Android Testing:</strong> Conducted compatibility checks and layout refinements across multiple screen aspect ratios, densities (xhdpi, xxhdpi), and Android OS versions.</li>
+<li>Mengonfigurasi lifecycle hook camera controller untuk melepas hardware kamera native saat berpindah halaman, mencegah kebocoran memori dan bor baterai.</li>
+<li>Menambahkan umpan balik real-time: konfirmasi suara, getaran haptic, dan overlay bounding box visual saat kode aset target terdeteksi.</li>
+<li>Menerapkan logika debouncing untuk mencegah pemicuan ganda saat petugas mengarahkan kamera ke barcode yang sama.</li>
+</ul>
+<figure>
+<img src="arjuna-2-scan-flow.svg" alt="Diagram loop pemindaian dari idle ke stream kamera, decode frame, kode cocok, jendela debounce 1.5 detik yang disorot, dan konfirmasi haptic sebelum mutasi API." width="880" height="316" loading="lazy" decoding="async">
+<figcaption>Satu perjalanan pulang-pergi dari pindai ke catatan, termasuk dua pengaman — debounce dan pembuangan controller — yang mencegah operator lapangan merusak keranjang.</figcaption>
+</figure>
+
+<h2>Integrasi API & Ketahanan Jaringan</h2>
+<p>Arjuna Mobile berkomunikasi dengan server backend enterprise lewat endpoint RESTful yang aman:</p>
+<ul>
+<li><strong>Autentikasi Token:</strong> Penyimpanan token JWT yang mulus di secure storage, dengan deteksi kedaluwarsa sesi otomatis dan pengalihan ke halaman login.</li>
+<li><strong>Mutasi & Validasi Data:</strong> Transisi status barang real-time (mis. Received, In-Transit, Audited) dengan pembaruan UI optimistis dan fallback error yang jelas jika koneksi putus.</li>
+<li><strong>Pengujian Android Responsif:</strong> Melakukan pemeriksaan kompatibilitas dan penyempurnaan layout pada berbagai rasio aspek layar, kerapatan layar (xhdpi, xxhdpi), dan versi OS Android.</li>
 </ul>
 
-<h2>Outcomes & Lessons Learned</h2>
-<p>The project provided deep real-world experience in engineering enterprise mobile applications:</p>
+<h2>Hasil & Pelajaran yang Diambil</h2>
+<p>Proyek ini memberi pengalaman dunia nyata yang mendalam dalam membangun aplikasi mobile enterprise:</p>
 <ul>
-<li>Mastered Flutter's rendering tree and widget optimization to maintain 60 FPS scrolling even with long paginated lists.</li>
-<li>Gained direct experience navigating enterprise client requirements, formal code reviews, and software testing procedures.</li>
-<li>Proved the effectiveness of pairing clean UI design with robust state management in high-throughput operational software.</li>
+<li>Menguasai rendering tree dan optimasi widget Flutter untuk menjaga scroll 60 FPS bahkan dengan daftar berhalaman yang panjang.</li>
+<li>Mendapat pengalaman langsung menghadapi kebutuhan klien enterprise, code review formal, dan prosedur pengujian perangkat lunak.</li>
+<li>Membuktikan efektivitas memadukan desain UI yang bersih dengan manajemen state yang kokoh pada perangkat lunak operasional berkapasitas tinggi.</li>
 </ul>
 </article>
-<div class="tags"><p>Tags: Flutter · Dart · Provider · mobile_scanner · Clean Architecture · RESTful API · PT Lattice Teknologi Mandiri</p></div>
+<div class="tags"><p>Tag: Flutter · Dart · Provider · mobile_scanner · Clean Architecture · RESTful API · PT Lattice Teknologi Mandiri</p></div>
 <footer class="site"><div class="in">
-<div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">IoT &amp; Embedded Engineer · Mobile Developer · Certified System Analyst</p></div>
-<a class="cta" href="mailto:adhilmy159@gmail.com">Contact me</a>
+<div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">Insinyur IoT &amp; Embedded · Pengembang Mobile · System Analyst Bersertifikat</p></div>
+<a class="cta" href="mailto:adhilmy159@gmail.com">Hubungi saya</a>
 </div></footer>
 </body></html>
