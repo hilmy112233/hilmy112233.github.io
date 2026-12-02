@@ -58,11 +58,11 @@ const inlined = (file) => readFileSync(join(cvDir, file), 'utf8').replace(
   (_, f) => `url(data:font/woff2;base64,${readFileSync(join(cvDir, 'fonts', f)).toString('base64')})`,
 );
 
-// Each source page gets an EN and an ID PDF. The IT-support page is a separate
-// application variant kept alongside the generalist one.
+// Each source page gets an EN and an ID PDF. The mobile and IoT pages are
+// application variants kept alongside the generalist one.
 const JOBS = [
   ['cv.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan'],
-  ['cv-itsupport.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport'],
+  ['cv-mobile.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile'],
   ['cv-iot.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan_IoT'],
 ];
 

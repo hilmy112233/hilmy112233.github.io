@@ -1,22 +1,24 @@
 # CV source
 
-Two HTML pages, four PDFs, four Word files. Edit a page, run both builds, done.
+Three HTML pages, six PDFs, six Word files. Edit a page, run both builds, done.
 
 | Page | Purpose | Output stem |
 |---|---|---|
 | `cv.html` | generalist CV — panel technician first, software second | `assets/CV_Hilmy_Abdurrahman_Darmawan` |
-| `cv-itsupport.html` | targeted at IT Support Engineer roles | `assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport` |
+| `cv-mobile.html` | targeted at Mobile Developer roles (Flutter & Kotlin) | `assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile` |
+| `cv-iot.html` | targeted at IoT / embedded engineering roles | `assets/CV_Hilmy_Abdurrahman_Darmawan_IoT` |
 
 Each stem produces `_ID.pdf` / `_ID.docx` for Indonesian and the bare name for English.
 
 ```bash
-node cv/build.mjs          # both pages -> four PDFs
-python cv/_build_and_count.py   # both DOCX builders -> four .docx + Word page count
+node cv/build.mjs                # all three pages -> six PDFs
+python cv/_build_and_count.py    # all three DOCX builders -> six .docx + Word page count
 ```
 
-The `.docx` files come from `build-docx.py` and `build-docx-itsupport.py`, which hold the
-same content as Python lists. **If you edit an HTML page, edit its builder too**, or the Word
-files drift from the PDFs. There is no automatic sync; `_drift.py` catches it afterwards.
+The `.docx` files come from `build-docx.py`, `build-docx-mobile.py` and
+`build-docx-iot.py`, which hold the same content as Python lists. **If you edit an HTML
+page, edit its builder too**, or the Word files drift from the PDFs. There is no automatic
+sync; `_drift.py` catches it afterwards.
 
 ## Editing
 
@@ -47,9 +49,9 @@ path drops `file://` font requests even with `--allow-file-access-from-files`.
 The PDFs and the Word files are both checked, because an ATS reads them differently.
 
 ```bash
-python _atscheck.py assets/CV_Hilmy_Abdurrahman_Darmawan.pdf assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport.pdf
-python _docxcheck.py assets/CV_Hilmy_Abdurrahman_Darmawan.docx assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport.docx
-python _drift.py        # PDF vs DOCX text, all four pairs
+python _atscheck.py assets/CV_Hilmy_Abdurrahman_Darmawan.pdf assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile.pdf
+python _docxcheck.py assets/CV_Hilmy_Abdurrahman_Darmawan.docx assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile.docx
+python _drift.py        # PDF vs DOCX text, all six pairs
 ```
 
 `_atscheck.py` runs **pypdf** and **pdfminer** — two independent extractors — and checks
@@ -78,7 +80,7 @@ for the `.docx`:
 python cv/_build_and_count.py
 ```
 
-That rebuilds all four Word files and reports the page count through Word itself, failing if
+That rebuilds all six Word files and reports the page count through Word itself, failing if
 any comes out at two pages. If Word is already open with one of these files, COM will refuse
 to open it — close Word and re-run.
 
@@ -92,15 +94,15 @@ uses tabular numerals so the column stays straight. Then mirror it in the matchi
 | File | Height |
 |---|---|
 | generalist EN / ID | 1043 / 1043 px |
-| IT Support EN | 1029 / 1047 px |
-| IT Support ID | 1043 / 1047 px |
+| Mobile EN / ID | 926 / 969 px |
+| IoT EN / ID | 1031 / 1042 px |
 
-Roughly one bullet line of headroom each. Add a line here and you will need to cut one
-somewhere else. Past that, cut something first, or accept two pages deliberately and drop
-the page check in `build.mjs` and `_build_and_count.py`.
+The generalist and IoT pages have roughly one bullet line of headroom each; Mobile has
+about four. Add a line past that and you will need to cut one somewhere else. Past that,
+cut something first, or accept two pages deliberately and drop the page check in
+`build.mjs` and `_build_and_count.py`.
 
 ## Backups
 
-`assets/backup-2026-11-25/` holds the four CV files as they stood before the IT Support
-variant was added. `assets/backup-2026-11-25-itsupport/` holds the first IT Support draft,
-before it was retuned to the Stanley Marthin posting.
+`assets/backup-2026-11-25/` holds the four CV files as they stood before any targeted
+variant was added.

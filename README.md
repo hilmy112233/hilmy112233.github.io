@@ -20,8 +20,12 @@ Two consequences worth knowing:
 - `index.html` — about, skills, journey, featured projects, contact
 - `projects.html` — all 5 builds: IoT & Hardware (2) and Software, Mobile & Systems (3)
 - `projects/<slug>/index.html` — one write-up per project, 4 of the 5 have one
-- `assets/CV_Hilmy_Abdurrahman_Darmawan.pdf` — English CV, linked from the topbar
+- `assets/CV_Hilmy_Abdurrahman_Darmawan.pdf` — English CV, generalist (linked from the topbar)
+- `assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile.pdf` — Mobile Developer CV (Flutter & Kotlin)
+- `assets/CV_Hilmy_Abdurrahman_Darmawan_IoT.pdf` — IoT / embedded CV
 - `assets/CV_Hilmy_Abdurrahman_Darmawan_ID.pdf` — Indonesian CV
+- `assets/CV_Hilmy_Abdurrahman_Darmawan_Mobile_ID.pdf` — Mobile Developer CV, Indonesian
+- `assets/CV_Hilmy_Abdurrahman_Darmawan_IoT_ID.pdf` — IoT / embedded CV, Indonesian
 - `assets/og-card.png` — 1200×630 link preview, referenced by every page
 - `assets/favicon.svg` — tab icon
 - `cv/` — CV source and build script (not published; see `cv/README.md`)
