@@ -11,6 +11,11 @@ _*.py
 shot.mjs
 shot2.mjs
 
+# Personal job-search scratch, not portfolio content. Kept on disk, never
+# published -- it lists 143 open roles and has no place on a public site.
+target-loker.html
+MAGANGHUB_*.md
+
 # Only the built CVs ship
 assets/*.zip
 
