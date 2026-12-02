@@ -63,6 +63,7 @@ const inlined = (file) => readFileSync(join(cvDir, file), 'utf8').replace(
 const JOBS = [
   ['cv.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan'],
   ['cv-itsupport.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport'],
+  ['cv-iot.html', 'assets/CV_Hilmy_Abdurrahman_Darmawan_IoT'],
 ];
 
 let bad = 0;

@@ -36,6 +36,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .topbar nav a.on{background:#E9EEEB;color:#1F4D3A;font-weight:600;border-bottom-color:#A65A1B}
 .topbar .cv{background:#1F4D3A;color:#fff;text-decoration:none;font-weight:600;font-size:14px;
             padding:9px 16px;border-radius:999px;white-space:nowrap}
+/* CV dropdown: <details> so it opens with no JavaScript and stays keyboard-reachable */
+.cvmenu{position:relative}
+.cvmenu>summary{list-style:none;cursor:pointer;background:#1F4D3A;color:#fff;font-weight:600;font-size:14px;
+                padding:9px 16px;border-radius:999px;white-space:nowrap;display:inline-block}
+.cvmenu>summary::-webkit-details-marker{display:none}
+.cvmenu>summary:hover{background:#2A5D47}
+.cvmenu>summary .caret{font-size:11px;opacity:.85;margin-left:5px}
+.cvmenu ul{position:absolute;right:0;top:calc(100% + 8px);z-index:70;margin:0;padding:6px;list-style:none;
+           background:#fff;border:1px solid #DCE4DF;border-radius:10px;min-width:270px;
+           box-shadow:0 12px 32px rgba(24,34,29,.16)}
+.cvmenu ul li+li{margin-top:2px}
+.cvmenu ul a{display:block;padding:8px 11px;border-radius:7px;font-size:13.5px;font-weight:500;
+             color:#34423B;text-decoration:none;white-space:nowrap}
+.cvmenu ul a:hover{background:#E9EEEB;color:#1F4D3A}
+.cvmenu ul .grp{padding:7px 11px 3px;font-size:11px;font-weight:700;letter-spacing:.09em;
+                text-transform:uppercase;color:#A65A1B}
+.cvmenu ul .sub{padding:0 11px 4px;font-size:11.5px;color:#4A5A52}
 section{scroll-margin-top:78px}
 @media (max-width:860px){
   .topbar .in{padding:10px 16px;gap:6px 12px}
@@ -85,13 +102,26 @@ section{scroll-margin-top:78px}
 <a href="#projects">Proyek</a>
 <a href="#contact">Kontak</a>
 </nav>
-<a class="cv" href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>Unduh CV</a>
+<details class="cvmenu"><summary>Unduh CV <span class="caret">▾</span></summary>
+<ul>
+<li class="grp">IT Support Engineer</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport_ID.pdf" download>Indonesia (PDF)</a></li>
+<li class="grp">Teknisi Panel &amp; IoT</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT_ID.pdf" download>Indonesia (PDF)</a></li>
+<li class="grp">Umum / Generalist</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ID.pdf" download>Indonesia (PDF)</a></li>
+</ul>
+</details>
 </div></header>
 <div class="page">
 <section style="max-width: 1160px; margin: 0 auto; padding: 80px 24px 96px">
 <p style="margin: 0 0 24px; font-size: 15px; font-weight: 600; color: #A65A1B; letter-spacing: 0.1em">MOBILE DEVELOPER · CERTIFIED SYSTEM ANALYST (CSA) · PERAKITAN &amp; PENGKABELAN PANEL · BANDUNG</p>
 <h1 style="margin: 0; font-family: 'Fraunces', serif; font-size: clamp(48px, 7vw, 112px); line-height: 1; font-weight: 600; letter-spacing: -0.02em; color: #1F4D3A; max-width: 1080px">Dari panel yang dirakit tangan sampai aplikasi mobile dan desain sistem.</h1>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 48px; align-items: center">
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 1.6; color: #4A5A52; max-width: 820px">Terbuka untuk peran <b style="color: #1F4D3A">IT Support</b>, <b style="color: #1F4D3A">teknisi panel &amp; instrumentasi</b>, dan <b style="color: #1F4D3A">IoT / embedded</b>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 32px; align-items: center">
 <p style="flex: 999 1 480px; margin: 0; font-size: 20px; line-height: 1.6; color: #34423B">Lulusan Teknik Informatika Universitas Komputer Indonesia (UNIKOM, IPK 3.47) dan Certified System Analyst (BNSP). Saya membangun antarmuka beserta sistem di belakangnya &mdash; dan saya juga merakit panel kontrol dengan tangan sendiri: memotong dan melubangi pelat, mengukur lalu memotong kabel. Tujuh panel dirakit dan dikabel untuk Smart Greenhouse Kementerian Pertanian, telemetri MQTT TLS yang aman ke Django/PostgreSQL, serta aplikasi mobile lintas platform dengan Flutter.</p>
 <div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 12px"><a href="#projects" style="background: #1F4D3A; color: #FFFFFF; padding: 16px 26px; border-radius: 999px; text-decoration: none; font-weight: 600">Lihat proyeknya →</a><a href="#work" style="border: 1.5px solid #1F4D3A; color: #1F4D3A; padding: 15px 25px; border-radius: 999px; text-decoration: none; font-weight: 600">Baca perjalanannya ↓</a></div>
 </div>
@@ -264,7 +294,11 @@ section{scroll-margin-top:78px}
 <span style="width: 56px; height: 56px; border-radius: 28px; background: #F2C48D; color: #18221D; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" fill="none" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="26"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" x2="12" y1="18" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
 </span>
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #CFE0D7">Curriculum Vitae</span><a href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download style="font-size: 18px; font-weight: 600; color: #FFFFFF; text-decoration: none">Unduh CV (EN)</a><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ID.pdf" download style="font-size: 13px; color: #A4D4BC">versi Indonesia (ID)</a></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #CFE0D7">Curriculum Vitae</span>
+<span style="display: flex; flex-direction: column; gap: 3px; margin-top: 2px"><span style="font-size: 12px; color: #A4D4BC">IT Support Engineer</span><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport.pdf" download style="font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none">English</a><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport_ID.pdf" download style="font-size: 13px; color: #A4D4BC">Indonesia</a></span>
+<span style="display: flex; flex-direction: column; gap: 3px; margin-top: 6px"><span style="font-size: 12px; color: #A4D4BC">Teknisi Panel &amp; IoT</span><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT.pdf" download style="font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none">English</a><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT_ID.pdf" download style="font-size: 13px; color: #A4D4BC">Indonesia</a></span>
+<span style="display: flex; flex-direction: column; gap: 3px; margin-top: 6px"><span style="font-size: 12px; color: #A4D4BC">Umum / Generalist</span><a href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download style="font-size: 16px; font-weight: 600; color: #FFFFFF; text-decoration: none">English</a><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ID.pdf" download style="font-size: 13px; color: #A4D4BC">Indonesia</a></span>
+</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; padding: 28px; background: #2A5D47; border: 1px solid #4F7A66; color: #FFFFFF">
 <span style="width: 56px; height: 56px; border-radius: 28px; background: #F2C48D; color: #18221D; display: flex; align-items: center; justify-content: center">

@@ -35,6 +35,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .topbar nav a.on{background:#E9EEEB;color:#1F4D3A;font-weight:600;border-bottom-color:#A65A1B}
 .topbar .cv{background:#1F4D3A;color:#fff;text-decoration:none;font-weight:600;font-size:14px;
             padding:9px 16px;border-radius:999px;white-space:nowrap}
+/* CV dropdown: <details> so it opens with no JavaScript and stays keyboard-reachable */
+.cvmenu{position:relative}
+.cvmenu>summary{list-style:none;cursor:pointer;background:#1F4D3A;color:#fff;font-weight:600;font-size:14px;
+                padding:9px 16px;border-radius:999px;white-space:nowrap;display:inline-block}
+.cvmenu>summary::-webkit-details-marker{display:none}
+.cvmenu>summary:hover{background:#2A5D47}
+.cvmenu>summary .caret{font-size:11px;opacity:.85;margin-left:5px}
+.cvmenu ul{position:absolute;right:0;top:calc(100% + 8px);z-index:70;margin:0;padding:6px;list-style:none;
+           background:#fff;border:1px solid #DCE4DF;border-radius:10px;min-width:270px;
+           box-shadow:0 12px 32px rgba(24,34,29,.16)}
+.cvmenu ul li+li{margin-top:2px}
+.cvmenu ul a{display:block;padding:8px 11px;border-radius:7px;font-size:13.5px;font-weight:500;
+             color:#34423B;text-decoration:none;white-space:nowrap}
+.cvmenu ul a:hover{background:#E9EEEB;color:#1F4D3A}
+.cvmenu ul .grp{padding:7px 11px 3px;font-size:11px;font-weight:700;letter-spacing:.09em;
+                text-transform:uppercase;color:#A65A1B}
 section{scroll-margin-top:78px}
 @media (max-width:860px){
   .topbar .in{padding:10px 16px;gap:6px 12px}
@@ -71,7 +87,19 @@ section{scroll-margin-top:78px}
 <a href="#systems">Software, Mobile &amp; Sistem · 3</a>
 <a href="index.html#contact">Kontak</a>
 </nav>
-<a class="cv" href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>Unduh CV</a>
+<details class="cvmenu"><summary>Unduh CV <span class="caret">▾</span></summary>
+<ul>
+<li class="grp">IT Support Engineer</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ITSupport_ID.pdf" download>Indonesia (PDF)</a></li>
+<li class="grp">Teknisi Panel &amp; IoT</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_IoT_ID.pdf" download>Indonesia (PDF)</a></li>
+<li class="grp">Umum / Generalist</li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan.pdf" download>English (PDF)</a></li>
+<li><a href="assets/CV_Hilmy_Abdurrahman_Darmawan_ID.pdf" download>Indonesia (PDF)</a></li>
+</ul>
+</details>
 </div></header>
 <div class="page">
 <section style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 56px">
