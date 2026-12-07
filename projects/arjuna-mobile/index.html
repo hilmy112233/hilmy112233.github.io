@@ -41,6 +41,13 @@ article th{background:#eef2ef;font-weight:600}
 figure{margin:34px 0}
 figure img{width:100%;height:auto;background:#fff;border:1px solid var(--line)}
 figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px}
+figure.shot{margin:0}
+.shot-placeholder{aspect-ratio:9/16;border:2px dashed var(--line);border-radius:11px;background:#eef2ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;color:var(--soft)}
+.shot-placeholder .shot-label{font-weight:600;color:var(--green)}
+.shot-placeholder .shot-note{font-size:14px}
+figure.shot figcaption{margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--soft)}
+@media(max-width:640px){.shots{grid-template-columns:repeat(2,1fr)}}
 .tags{max-width:820px;margin:0 auto;padding:0 24px 50px;color:var(--soft);font-size:15px}
 footer.site{background:var(--green);color:#fff;padding:54px 24px}
 footer.site .in{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center}
@@ -125,6 +132,26 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <li>Mendapat pengalaman langsung menghadapi kebutuhan klien enterprise, code review formal, dan prosedur pengujian perangkat lunak.</li>
 <li>Membuktikan efektivitas memadukan desain UI yang bersih dengan manajemen state yang kokoh pada perangkat lunak operasional berkapasitas tinggi.</li>
 </ul>
+
+<h2>Tangkapan Layar Aplikasi</h2>
+<p>Tiga layar utama Arjuna Mobile — daftar inventaris, pemindaian barcode/QR, dan detail aset. Screenshot aslinya menyusul dan akan dipasang di tempat di bawah ini.</p>
+<div class="shots">
+<figure class="shot">
+<!-- Ganti div.shot-placeholder di bawah dengan: <img src="arjuna-shot-inventory.png" alt="Daftar inventaris Arjuna Mobile: daftar barang berhalaman dengan pencarian dan filter" width="360" height="640" loading="lazy" decoding="async"> -->
+<div class="shot-placeholder" data-shot="arjuna-shot-inventory.png"><span class="shot-label">Daftar inventaris</span><span class="shot-note">Screenshot menyusul</span></div>
+<figcaption>Daftar inventaris — barang, status, dan pencarian di satu layar.</figcaption>
+</figure>
+<figure class="shot">
+<!-- Ganti div.shot-placeholder di bawah dengan: <img src="arjuna-shot-scan.png" alt="Pemindaian barcode Arjuna Mobile: stream kamera dengan overlay bounding box saat kode aset terdeteksi" width="360" height="640" loading="lazy" decoding="async"> -->
+<div class="shot-placeholder" data-shot="arjuna-shot-scan.png"><span class="shot-label">Scan barcode / QR</span><span class="shot-note">Screenshot menyusul</span></div>
+<figcaption>Scan barcode / QR — konfirmasi suara, haptic, dan bounding box saat kode terdeteksi.</figcaption>
+</figure>
+<figure class="shot">
+<!-- Ganti div.shot-placeholder di bawah dengan: <img src="arjuna-shot-detail.png" alt="Detail aset Arjuna Mobile: informasi barang dan transisi status Received, In-Transit, Audited" width="360" height="640" loading="lazy" decoding="async"> -->
+<div class="shot-placeholder" data-shot="arjuna-shot-detail.png"><span class="shot-label">Detail aset</span><span class="shot-note">Screenshot menyusul</span></div>
+<figcaption>Detail aset — transisi status: Received, In-Transit, Audited.</figcaption>
+</figure>
+</div>
 </article>
 <div class="tags"><p>Tag: Flutter · Dart · Provider · mobile_scanner · Clean Architecture · RESTful API · PT Lattice Teknologi Mandiri</p></div>
 <footer class="site"><div class="in">
