@@ -220,25 +220,31 @@ section{scroll-margin-top:100px}
 </div>
 <article style="display: flex; flex-wrap: wrap; gap: 32px; background: #FFFFFF; color: #18221D; margin-bottom: 24px; border-left: 6px solid #A65A1B">
 <div style="flex: 1 1 380px; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #A65A1B">UNGGULAN · PROYEK TUGAS AKHIR (S1 UNIKOM)</span>
-<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600; line-height: 1.15">Telemetri &amp; Konsumsi BBM Motor Real-Time Berbasis IoT</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34423B">Membangun sistem telemetri IoT end-to-end yang menggantikan indikator BBM analog yang tidak presisi pada motor karburator dengan pelacakan metrik digital presisi tinggi (liter &amp; km/L).</p>
+<span style="font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #A65A1B">BAB 1 · IOT INDUSTRI &amp; PERTANIAN CERDAS</span>
+<h3 style="margin: 0; font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600; line-height: 1.15">Panel Kontrol Smart Greenhouse</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34423B">Merakit tujuh panel kontrol dengan tangan untuk pertanian presisi — pengerjaan pelat, pengabelan motor CW/CCW, pemasangan, dan pengujian di lokasi — menjembatani kontroler fertigasi tanpa API ke gateway tepi Raspberry Pi dan cloud ThingsBoard.</p>
 <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #34423B; display: flex; flex-direction: column; gap: 6px">
-<li><b>Penyaringan Noise Bertingkat:</b> Mengatasi gangguan getaran mesin dan guncangan bahan bakar memakai filter digital 3 tahap: Median Filter 7 sampel, Exponential Moving Average (&alpha; = 0.1), dan Histeresis 0.03 L.</li>
-<li><b>Pembacaan Resolusi Tinggi:</b> Menghubungkan sensor pelampung tangki bawaan lewat ADC eksternal 16-bit (ADS1115) dengan kalibrasi interpolasi linear, bersama GPS NEO-6M yang menghitung jarak Haversine.</li>
-<li><b>Pengiriman ke Cloud yang Aman:</b> Mengirim telemetri langsung pada 1 Hz lewat MQTT TLS ke backend Django (Python) dan database time-series PostgreSQL.</li>
+<li><b>Fabrikasi pelat &amp; pengabelan:</b> Memotong dan melubangi pelat panel untuk setiap komponen, mengukur lalu memotong kabel, menyolder sambungan, crimp dan klem terminal, lalu merapikan jalur kabel agar enclosure bisa ditutup.</li>
+<li><b>Perakitan &amp; instalasi di lokasi:</b> Merakit tujuh panel kontrol dan memasangnya di lokasi greenhouse Subang dan Sumedang.</li>
+<li><b>Pengujian mode &amp; hasil:</b> Menguji peralihan mode manual/otomatis pada panel yang saya rakit sendiri — tujuh lokasi beroperasi sejak 2023, dua di antaranya berjalan pada jalur fail-safe manual yang memang dipertahankan desainnya.</li>
 </ul>
-<span style="font-size: 14px; color: #4A5A52; margin-top: 4px">ESP32 · C++ PlatformIO · ADS1115 · Median Filter &amp; EMA · MQTT TLS · Django · PostgreSQL</span>
-<a href="projects/motorcycle-fuel-telemetry/" style="align-self:flex-start;margin-top:8px;font-weight:600;font-size:15px;color:#1F4D3A;border-bottom:2px solid #1F4D3A;padding-bottom:3px;text-decoration:none">Baca tulisan tugas akhirnya →</a>
+<span style="font-size: 14px; color: #4A5A52; margin-top: 4px">ESP32 · FreeRTOS · Raspberry Pi · ThingsBoard</span>
+<a href="projects/motorcycle-fuel-telemetry/" style="background: #FFFFFF; padding: 28px; text-decoration: none; color: #18221D; display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 16 / 9; margin: -28px -28px 10px; background: #DCE4DF; display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden; position: relative; min-width: 0"><img alt="Arsitektur sistem telemetri: sensor pelampung ke ADC ADS1115 lalu ke ESP32, GPS NEO-6M, filter tiga tahap, MQTT over TLS, dan backend Django plus PostgreSQL." loading="lazy" src="projects/motorcycle-fuel-telemetry/fuel-1-architecture.svg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block"/></div>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #A65A1B">PROYEK TUGAS AKHIR (S1 UNIKOM)</span>
+<span style="font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600">Telemetri &amp; Konsumsi BBM Motor Real-Time Berbasis IoT</span>
+<span style="font-size: 15px; line-height: 1.6; color: #34423B">Membangun sistem telemetri IoT end-to-end yang menggantikan indikator BBM analog yang tidak presisi pada motor karburator dengan pelacakan metrik digital presisi tinggi (liter &amp; km/L).</span>
+<span style="font-size: 13px; color: #4A5A52">ESP32 · MQTT TLS · Django · PostgreSQL</span>
+<span style="align-self:flex-start;margin-top:auto;font-weight:600;font-size:15px;color:#1F4D3A;border-bottom:2px solid #1F4D3A;padding-bottom:3px">Baca tulisan lengkapnya →</span></a>
 </div>
 <div style="flex: 1 1 340px; background: #E9EEEB; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 32px; border-left: 1px solid #DCE4DF">
 <figure style="margin: 0">
-<img alt="Arsitektur sistem: lengan pelampung resistif masuk ke ADC ADS1115 16-bit lalu ke ESP32, bersama GPS NEO-6M dan frontend daya 5 V, kemudian filter tiga tahap, MQTT over TLS, dan backend Django plus PostgreSQL." loading="lazy" decoding="async" width="880" height="566" src="projects/motorcycle-fuel-telemetry/fuel-1-architecture.svg" style="display:block;width:100%;height:auto;border:1px solid #DCE4DF">
-<figcaption style="margin-top:8px;font-size:13px;line-height:1.5;color:#4A5A52">Pembacaan sensor, penyaringan, dan penyusunan payload semuanya berjalan di ESP32.</figcaption>
+<img alt="Arsitektur sistem: sistem lama NIDO tanpa API di atas, panel kontrol ESP32 dengan SSR dan relai transfer di tengah, serta Telegram, GitHub Pages OTA, dan internet publik di luar lokasi." loading="lazy" decoding="async" src="projects/smart-greenhouse/gh-1-architecture.png" style="display:block;width:100%;height:auto;border:1px solid #DCE4DF">
+<figcaption style="margin-top:8px;font-size:13px;line-height:1.5;color:#4A5A52">Panel ESP32 menjembatani sistem lama tanpa API — keputusan beban diambil di lapisan daya, bukan lewat perangkat lunak.</figcaption>
 </figure>
 <figure style="margin: 0">
-<img alt="Tiga grafik dari sinyal BBM 240 sampel yang sama: data mentah dengan lonjakan impuls, setelah median filter 7 sampel, dan setelah penghalusan EMA plus histeresis." loading="lazy" decoding="async" width="880" height="292" src="projects/motorcycle-fuel-telemetry/fuel-2-filter.svg" style="display:block;width:100%;height:auto;border:1px solid #DCE4DF">
-<figcaption style="margin-top:8px;font-size:13px;line-height:1.5;color:#4A5A52">Jendela data yang sama di tiap tahap filter — kemiringannya adalah pembakaran BBM sesungguhnya, sisanya noise.</figcaption>
+<img alt="Panel kontrol greenhouse yang terpasang di lokasi: lampu indikator, saklar pemilih manual/otomatis, layar kecil, dan tombol darurat." loading="lazy" decoding="async" src="projects/smart-greenhouse/image-8.png" style="display:block;width:100%;height:auto;border:1px solid #DCE4DF">
+<figcaption style="margin-top:8px;font-size:13px;line-height:1.5;color:#4A5A52">Panel yang saya rakit — saklar pemilih, lampu indikator, dan tombol darurat di enclosure yang sama.</figcaption>
 </figure>
 </div>
 </article>
