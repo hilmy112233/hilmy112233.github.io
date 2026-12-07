@@ -171,26 +171,6 @@ section{scroll-margin-top:100px}
 <div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px">
 <h2 style="margin: 0 0 16px; font-family: 'Fraunces', serif; font-size: 48px; font-weight: 600">Perjalanan sampai sekarang</h2>
 <p style="margin: 0 0 36px; font-size: 15px; color: #9FBFAE">Tiap peran bisa dibuka untuk melihat detail lengkapnya — sedalam LinkedIn saya, tanpa perlu menggulir jauh.</p>
-<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0; border-top: 1px solid #4F7A66">
-<div style="flex: 1 1 220px">
-<div style="font-family: 'Fraunces', serif; font-size: 64px; font-weight: 800; line-height: 1; color: #F2C48D">2025</div>
-<p style="margin: 8px 0 0; font-size: 15px; color: #CFE0D7">Agu 2025 – Jan 2026</p>
-<p style="margin: 12px 0 0; display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #CFE0D7; border: 2px solid #4F7A66; padding: 4px 11px; border-radius: 999px">MAGANG</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #F2C48D">BAB 2 · PENGEMBANGAN MOBILE ENTERPRISE</p>
-<h3 style="margin: 8px 0 4px; font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600">Leapfactor – PT Lattice Teknologi Mandiri</h3>
-<p style="margin: 0 0 20px; font-size: 17px; color: #E3EEE8">Frontend Mobile Developer (Kerja Praktek / Magang) · Bandung, Indonesia</p>
-<p style="margin: 0 0 18px; font-size: 18px; line-height: 1.65">Mengembangkan aplikasi enterprise <b>Arjuna Mobile</b> memakai Flutter (Dart). Fokus pada arsitektur modular yang bersih, manajemen state reaktif, dan pencatatan inventaris yang siap dipakai di lapangan.</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; display: flex; flex-direction: column; gap: 8px; color: #E3EEE8">
-<li>Membangun antarmuka mobile dan alur bisnis yang kokoh mengikuti panduan UI/UX berstandar tinggi serta prinsip tata letak responsif.</li>
-<li>Menerapkan arsitektur manajemen state Provider untuk menangani siklus autentikasi, navigasi bertingkat, dan mutasi stok barang.</li>
-<li>Mengintegrasikan pemindaian barcode dan QR code secara real-time lewat library <code style="color:#F2C48D">mobile_scanner</code> untuk verifikasi barang cepat di lokasi.</li>
-<li>Menghubungkan aplikasi klien ke server backend lewat REST API untuk autentikasi berbasis token dan sinkronisasi data inventaris secara langsung.</li>
-</ul>
-<details><summary><span class="chev">▶</span>Detail lengkap — stack teknis &amp; alur kerja</summary><div class="detail"><div class="grp"><h4>Arsitektur Inti &amp; Manajemen State</h4><ul><li>Menyusun basis kode modular yang mengikuti prinsip Clean Architecture di Flutter/Dart, memisahkan presentasi UI, model domain, dan repository data.</li><li>Mengelola transisi state global maupun scoped yang kompleks (token sesi pengguna, inventaris ter-cache, pembaruan status real-time) memakai Provider.</li></ul></div><div class="grp"><h4>Integrasi Perangkat Keras &amp; REST API</h4><ul><li>Menerapkan integrasi kamera native untuk pengenalan barcode dan QR secara optik dan instan dengan optimasi autofokus.</li><li>Menangani payload jaringan asinkron, HTTP interceptor, strategi penanganan error, dan alur data yang tetap tahan saat koneksi terputus.</li></ul></div><div class="grp"><h4>Proses Pengembangan</h4><ul><li>Bekerja dalam siklus hidup pengembangan perangkat lunak Waterfall, melakukan tinjauan kebutuhan secara sistematis, uji kompatibilitas perangkat di berbagai kerapatan layar Android, dan perbaikan bug secara menyeluruh.</li></ul></div></div></details>
-</div>
-</article>
 <article style="display: flex; flex-wrap: wrap; gap: 24px 48px; margin: 32px 0; padding: 36px 36px 40px; background: #1A4232; border-left: 6px solid #F2C48D; border-radius: 4px">
 <div style="flex: 1 1 200px">
 <div style="font-family: 'Fraunces', serif; font-size: 64px; font-weight: 800; line-height: 1; color: #F2C48D">2023</div>
@@ -209,6 +189,26 @@ section{scroll-margin-top:100px}
 <li>Menguji peralihan mode manual/otomatis pada panel yang saya rakit sendiri, dan melaporkan bahwa dua dari tujuh lokasi akhirnya berjalan pada jalur fail-safe manual.</li>
 </ul>
 <details><summary><span class="chev">▶</span>Detail lengkap — apa yang saya kerjakan, dan apa yang tim rancang</summary><div class="detail"><div class="grp"><h4>Yang saya pegang</h4><ul><li>Fabrikasi pelat panel: menandai dan memotong setiap lubang komponen di tujuh enclosure.</li><li>Pengabelan: panjang jalur diukur per konduktor, dipotong dan dikupas sesuai ukuran, disolder atau di-crimp lalu diklem, kemudian dirapikan agar ada jarak aman.</li><li>Pemasangan komponen, perakitan panel, instalasi di lokasi, dan pengujian peralihan mode pada perangkat keras yang sudah jadi.</li></ul></div><div class="grp"><h4>Yang tim rancang (terdokumentasi, bukan milik saya)</h4><ul><li>Pemilihan komponen, skematik kelistrikan, rating MCB, dan arsitektur daya — Ega dan Luthfi.</li><li>Firmware panel ESP32/FreeRTOS dengan aturan three-strike untuk arbitrase mode — Ega dan Dendi.</li><li>Node sensor pada protokol biner fixed-offset khusus dengan pembaruan firmware OTA — Dendi.</li></ul></div></div></details>
+</div>
+</article>
+<article style="display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0; border-top: 1px solid #4F7A66">
+<div style="flex: 1 1 220px">
+<div style="font-family: 'Fraunces', serif; font-size: 64px; font-weight: 800; line-height: 1; color: #F2C48D">2025</div>
+<p style="margin: 8px 0 0; font-size: 15px; color: #CFE0D7">Agu 2025 – Jan 2026</p>
+<p style="margin: 12px 0 0; display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #CFE0D7; border: 2px solid #4F7A66; padding: 4px 11px; border-radius: 999px">MAGANG</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; color: #F2C48D">BAB 2 · PENGEMBANGAN MOBILE ENTERPRISE</p>
+<h3 style="margin: 8px 0 4px; font-family: 'Fraunces', serif; font-size: 34px; font-weight: 600">Leapfactor – PT Lattice Teknologi Mandiri</h3>
+<p style="margin: 0 0 20px; font-size: 17px; color: #E3EEE8">Frontend Mobile Developer (Kerja Praktek / Magang) · Bandung, Indonesia</p>
+<p style="margin: 0 0 18px; font-size: 18px; line-height: 1.65">Mengembangkan aplikasi enterprise <b>Arjuna Mobile</b> memakai Flutter (Dart). Fokus pada arsitektur modular yang bersih, manajemen state reaktif, dan pencatatan inventaris yang siap dipakai di lapangan.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; display: flex; flex-direction: column; gap: 8px; color: #E3EEE8">
+<li>Membangun antarmuka mobile dan alur bisnis yang kokoh mengikuti panduan UI/UX berstandar tinggi serta prinsip tata letak responsif.</li>
+<li>Menerapkan arsitektur manajemen state Provider untuk menangani siklus autentikasi, navigasi bertingkat, dan mutasi stok barang.</li>
+<li>Mengintegrasikan pemindaian barcode dan QR code secara real-time lewat library <code style="color:#F2C48D">mobile_scanner</code> untuk verifikasi barang cepat di lokasi.</li>
+<li>Menghubungkan aplikasi klien ke server backend lewat REST API untuk autentikasi berbasis token dan sinkronisasi data inventaris secara langsung.</li>
+</ul>
+<details><summary><span class="chev">▶</span>Detail lengkap — stack teknis &amp; alur kerja</summary><div class="detail"><div class="grp"><h4>Arsitektur Inti &amp; Manajemen State</h4><ul><li>Menyusun basis kode modular yang mengikuti prinsip Clean Architecture di Flutter/Dart, memisahkan presentasi UI, model domain, dan repository data.</li><li>Mengelola transisi state global maupun scoped yang kompleks (token sesi pengguna, inventaris ter-cache, pembaruan status real-time) memakai Provider.</li></ul></div><div class="grp"><h4>Integrasi Perangkat Keras &amp; REST API</h4><ul><li>Menerapkan integrasi kamera native untuk pengenalan barcode dan QR secara optik dan instan dengan optimasi autofokus.</li><li>Menangani payload jaringan asinkron, HTTP interceptor, strategi penanganan error, dan alur data yang tetap tahan saat koneksi terputus.</li></ul></div><div class="grp"><h4>Proses Pengembangan</h4><ul><li>Bekerja dalam siklus hidup pengembangan perangkat lunak Waterfall, melakukan tinjauan kebutuhan secara sistematis, uji kompatibilitas perangkat di berbagai kerapatan layar Android, dan perbaikan bug secara menyeluruh.</li></ul></div></div></details>
 </div>
 </article>
 </div>
