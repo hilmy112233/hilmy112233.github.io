@@ -1,9 +1,9 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sistem Monitoring Konsumsi Bahan Bakar Sepeda Motor Berbasis IoT — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="Membangun sistem telemetri IoT end-to-end yang menggantikan pengukur BBM analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital 3 tahap, ADC 16-bit, pelacakan jarak GPS, dan telemetri MQTT TLS ke Django & PostgreSQL.">
+<meta name="description" content="Mengubah indikator bensin motor karburator dari bar/jarum menjadi tampilan digital berupa angka liter dan persen, dengan telemetri IoT ESP32, ADC 16-bit ADS1115, GPS NEO-6M, dan MQTT TLS ke Django & PostgreSQL.">
 <meta property="og:title" content="Sistem Monitoring Konsumsi Bahan Bakar Sepeda Motor Berbasis IoT — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="Membangun sistem telemetri IoT end-to-end yang menggantikan pengukur BBM analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital 3 tahap, ADC 16-bit, pelacakan jarak GPS, dan telemetri MQTT TLS ke Django & PostgreSQL.">
+<meta property="og:description" content="Mengubah indikator bensin motor karburator dari bar/jarum menjadi tampilan digital berupa angka liter dan persen, dengan telemetri IoT ESP32, ADC 16-bit ADS1115, GPS NEO-6M, dan MQTT TLS ke Django & PostgreSQL.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -65,12 +65,12 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <div class="masthead">
 <p class="eyebrow">Proyek Capstone · S1 Teknik Informatika UNIKOM</p>
 <h1 class="title">Sistem Monitoring Konsumsi Bahan Bakar Sepeda Motor Berbasis IoT</h1>
-<p class="deck">Menggantikan pengukur pelampung analog yang tidak presisi pada motor karburator dengan pipeline penyaringan digital bertingkat, ADC eksternal 16-bit, pelacakan jarak GPS, dan telemetri cloud MQTT TLS.</p>
+<p class="deck">Mengubah indikator bensin motor karburator yang asalnya berupa bar atau jarum menjadi tampilan digital berupa angka liter dan persen — dibaca ESP32 lewat ADC eksternal 16-bit, dilengkapi pelacakan jarak GPS dan telemetri cloud MQTT TLS.</p>
 </div>
 <div class="summary"><div class="box">
-<div><b>Masalahnya</b><p>Motor karburator bergantung pada pengukur pelampung resistif analog yang kasar. Getaran mesin dan sloshing bahan bakar saat berkendara di perkotaan membuat jarum bergetar dan pembacaan meleset, sehingga konsumsi BBM (km/L) yang akurat dan volume bahan bakar yang tepat mustahil diketahui.</p></div>
-<div><b>Yang saya kerjakan</b><p>Sistem telemetri end-to-end bertenaga mikrokontroler ESP32, ADC 16-bit (ADS1115), dan NEO-6M GPS. Merancang pipeline penyaringan digital 3 tahap (Median Filter 7 sampel + Exponential Moving Average + Hysteresis) yang mengalirkan data pada 1 Hz lewat MQTT TLS ke dashboard analitik Django & PostgreSQL.</p></div>
-<div><b>Hasilnya</b><p>Pelacakan BBM yang stabil dan akurat sampai satuan liter desimal dalam kondisi berkendara nyata. Sepenuhnya menghilangkan lonjakan noise sloshing dan menghasilkan metrik efisiensi BBM (km/L) yang bisa diverifikasi di sepanjang rute uji perjalanan perkotaan.</p></div>
+<div><b>Masalahnya</b><p>Indikator bensin motor karburator hanya berupa bar atau jarum, jadi pengendara tidak tahu berapa liter sebenarnya sisa bahan bakar di tangki dan berapa persennya. Akibatnya konsumsi BBM (km/L) pun sulit diketahui dengan jelas.</p></div>
+<div><b>Yang saya kerjakan</b><p>Mengubah indikator bensin dari bar/jarum menjadi digital: ESP32 membaca sensor pelampung lewat ADC 16-bit (ADS1115), mengubahnya menjadi angka volume (liter) dan persentase tangki yang ditampilkan di LCD, lalu mengirim telemetri tiap detik lewat MQTT TLS ke dashboard Django & PostgreSQL, dilengkapi GPS NEO-6M untuk jarak dan efisiensi.</p></div>
+<div><b>Hasilnya</b><p>Sisa bahan bakar sekarang terbaca sebagai angka — liter dan persen di LCD motor, plus jarak tempuh dan efisiensi (km/L) — dan data yang sama tampil di dashboard monitoring.</p></div>
 </div></div>
 <article>
 <hr />
@@ -79,16 +79,16 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <p>Konfigurasi ini punya dua cacat yang terkenal:</p>
 <ol>
 <li><strong>Ketidakpresisian Analog:</strong> Pengukur di dashboard hanya menunjukkan level BBM lewat jarum bimetalik kasar atau bar LED tersegmentasi, tanpa memberi volume kuantitatif dalam liter.</li>
-<li><strong>Dinamika Fluida & Sloshing:</strong> Setiap putaran gas, tarikan rem, polisi tidur, dan sudut kemiringan melempar bahan bakar di dalam tangki dengan keras. Lengan pelampung bergoyang tak beraturan, dan getaran pengapian menyuntikkan noise listrik frekuensi tinggi langsung ke jalur sinyal analog.</li>
+<li><strong>Tidak Ada Angka Pasti:</strong> Bar atau jarum hanya memberi perkiraan kasar — pengendara tidak pernah tahu sisa bahan bakar dalam liter maupun persennya, sehingga sulit menghitung konsumsi dan merencanakan pengisian.</li>
 </ol>
-<p>Ketika saya mulai mengerjakan proyek Capstone S1 saya di Universitas Komputer Indonesia (UNIKOM), tujuannya jelas: <strong>Bisakah sistem IoT yang terjangkau dipasang di motor, menyaring gangguan mekanis dan elektris, menghitung efisiensi BBM real-time (km/L), dan mengirim telemetri terautentikasi ke cloud dengan aman?</strong></p>
+<p>Ketika saya mulai mengerjakan proyek Capstone S1 saya di Universitas Komputer Indonesia (UNIKOM), tujuannya jelas: <strong>Bisakah indikator bensin yang asalnya bar atau jarum diubah menjadi tampilan digital berupa angka liter dan persen, sekaligus menghitung efisiensi BBM real-time (km/L) dan mengirim telemetrinya ke cloud dengan aman?</strong></p>
 
 <h2>Peran Saya</h2>
 <ul>
 <li><strong>Hilmy Abdurrahman Darmawan</strong> — Insinyur Hardware & Software Full-Stack (Proyek Capstone Solo)</li>
 <li><strong>Afiliasi:</strong> Universitas Komputer Indonesia (UNIKOM), Program Studi Teknik Informatika (2025 – 2026)</li>
 </ul>
-<p>Saya membangun seluruh pipeline dari nol: desain skematik, kalibrasi pembagi tegangan, firmware C++ kustom di PlatformIO, algoritma pemrosesan sinyal bertingkat, kunci kriptografi TLS, arsitektur backend Django, dan pemodelan time-series PostgreSQL.</p>
+<p>Saya membangun sistemnya dari nol: rangkaian pembaca sensor pelampung, kalibrasi level tangki, firmware C++ kustom di PlatformIO, tampilan LCD dua mode, telemetri MQTT TLS, arsitektur backend Django, dan pemodelan time-series PostgreSQL.</p>
 
 <figure>
 <img src="thesis-lcd.jpg" alt="Mode pertama LCD telemetri BBM di motor menampilkan tangki 100 persen dan bahan bakar terpakai 0,00 liter" loading="lazy" decoding="async">
@@ -111,8 +111,8 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <p>ADC internal ESP32 standar terkenal non-linear dan menderita noise elektris internal yang signifikan, terutama saat radio Wi-Fi dan Bluetooth sedang memancar. Mengandalkan ADC 12-bit internal ESP32 untuk sensor lengan pelampung 0–5V yang berfluktuasi akan menghasilkan pembacaan yang tak terduga.</p>
 <p>Untuk mengatasinya, saya merancang frontend akuisisi sinyal khusus:</p>
 <figure>
-<img src="fuel-1-architecture.svg" alt="Arsitektur sistem: lengan pelampung resistif mengirim ke ADC ADS1115 16-bit lewat I2C ke ESP32, bersama GPS NEO-6M dan frontend daya 12.6-14.4 V ke 5 V; lalu filter tiga tahap, MQTT over TLS, dan backend Django plus PostgreSQL." width="880" height="566" loading="lazy" decoding="async">
-<figcaption>Jalur sinyal end-to-end. Penginderaan, penyaringan, dan penyusunan payload semuanya berjalan di ESP32 — hanya transportasi dan penyimpanan yang meninggalkan motor.</figcaption>
+<img src="fuel-1-architecture.svg" alt="Arsitektur sistem: lengan pelampung resistif mengirim ke ADC ADS1115 16-bit lewat I2C ke ESP32, bersama GPS NEO-6M dan frontend daya 12.6-14.4 V ke 5 V; lalu tampilan LCD angka liter dan persen, MQTT over TLS, dan backend Django plus PostgreSQL." width="880" height="566" loading="lazy" decoding="async">
+<figcaption>Jalur sinyal end-to-end. Pembacaan sensor, konversi ke angka liter dan persen, dan penyusunan payload semuanya berjalan di ESP32 — hanya transportasi dan penyimpanan yang meninggalkan motor.</figcaption>
 </figure>
 <ul>
 <li><strong>ADC eksternal 16-bit (ADS1115):</strong> Berkomunikasi dengan ESP32 lewat I²C. Dikonfigurasi dengan programmable gain amplifier (PGA) untuk memetakan tegangan pelampung yang sudah dikondisikan ke 65.536 langkah kuantisasi, menjamin resolusi tingkat mikrovolt.</li>
@@ -120,42 +120,30 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <li><strong>Pengondisian Daya:</strong> Konverter buck DC-DC step-down yang menurunkan tegangan aki motor (12.6V–14.4V saat pengisian) ke rel 5V yang stabil dengan proteksi polaritas terbalik dan kapasitor penyaring.</li>
 </ul>
 
-<h2>Algoritma Penyaringan Digital 3 Tahap</h2>
-<p>Data sensor pelampung mentah mirip gelombang yang kacau. Untuk mengekstrak volume bahan bakar yang sebenarnya tanpa menimbulkan lag yang tak bisa diterima, saya merumuskan filter perangkat lunak 3 tahap berurutan yang dieksekusi langsung di ESP32:</p>
-<figure>
-<img src="fuel-2-filter.svg" alt="Tiga plot garis dari jendela 240 sampel yang sama: output sensor mentah dengan lonjakan impuls di atas gelombang sloshing, lalu data yang sama setelah median filter 7 sampel dengan lonjakan terhapus, lalu setelah penghalusan EMA dan hysteresis yang menunjukkan penurunan bersih." width="880" height="292" loading="lazy" decoding="async">
-<figcaption>Jendela 240 sampel yang sama, ditampilkan setelah tiap tahap. Kemiringan ke bawah itu pembakaran BBM yang sesungguhnya; semua yang menumpang di atasnya adalah noise yang harus dibuang filter tanpa menciptakan lag.</figcaption>
-</figure>
-
-<h3>1. Median Filter (Jendela 7 Sampel)</h3>
-<p>Guncangan mekanis dari lubang jalan dan pulsa pengapian menghasilkan lonjakan outlier amplitudo tinggi pada satu sampel. Moving average biasa akan menyebarkan lonjakan itu ke seluruh data. Median filter bergerak 7 sampel secara efektif membuang outlier statistik ekstrem sekaligus mempertahankan transisi level yang sesungguhnya:</p>
-<pre><code>// Sort the window and select the middle value
-float median = sampleWindow[WINDOW_SIZE / 2];</code></pre>
-
-<h3>2. Exponential Moving Average (EMA, &alpha; = 0.1)</h3>
-<p>Setelah lonjakan impulsif dihilangkan, sloshing bahan bakar menghasilkan gelombang osilasi periodik saat bahan bakar berguncang bolak-balik di dalam tangki bersekat. Saya mengimplementasikan filter EMA dengan faktor penghalusan &alpha; = 0.1:</p>
-<pre><code>filteredFuel = (&alpha; * currentSample) + ((1.0f - &alpha;) * previousFilteredFuel);</code></pre>
-<p>Ini memberi atenuasi berat terhadap gelombang sloshing sekaligus merespons dengan stabil ketika bahan bakar benar-benar terpakai seiring jarak atau ditambahkan cepat di SPBU.</p>
-
-<h3>3. Pita Hysteresis (&Delta; = 0.03 L)</h3>
-<p>Untuk menghindari "hunting" dan pembaruan telemetri palsu saat idle di lampu merah, ambang deadband 0.03 liter diberlakukan. Noise kecil di bawah delta ini ditekan agar tidak mengubah volume yang dilaporkan.</p>
+<h2>Dari Bar/Jarum Menjadi Angka Digital</h2>
+<p>Fokus proyek ini sederhana: indikator bensin yang asalnya hanya berupa bar atau jarum diubah menjadi tampilan digital yang jelas. ESP32 membaca posisi lengan pelampung lewat ADS1115, lalu mengonversinya memakai tabel kalibrasi level tangki menjadi dua angka yang langsung bisa dibaca pengendara:</p>
+<ul>
+<li><strong>Volume bahan bakar dalam liter</strong> — bukan lagi perkiraan dari posisi jarum.</li>
+<li><strong>Persentase isi tangki</strong> — sisa bensin terbaca sebagai angka persen.</li>
+</ul>
+<p>Kedua angka itu ditampilkan di LCD pada motor (mode pertama: persen tangki dan bahan bakar terpakai; mode kedua: jarak tempuh dan efisiensi), dan data yang sama dikirim sebagai telemetri ke dashboard, sehingga sisa bensin juga bisa dipantau dari luar motor.</p>
 
 <h2>Telemetri Aman & Analitik Cloud</h2>
-<p>Paket telemetri diformat sebagai payload JSON berisi timestamp, latitude, longitude, kecepatan, tegangan ADC mentah, level BBM terfilter (L), jarak perjalanan (km), dan efisiensi real-time (km/L).</p>
+<p>Paket telemetri diformat sebagai payload JSON berisi timestamp, latitude, longitude, kecepatan, tegangan ADC mentah, level BBM (L) dan persentase tangki, jarak perjalanan (km), dan efisiensi real-time (km/L).</p>
 <ul>
 <li><strong>MQTT TLS (Port 8883):</strong> Keamanan adalah hal utama pada kendaraan yang terhubung. Paket telemetri dienkripsi memakai TLS dengan validasi sertifikat X.509 agar paket tidak bisa disadap atau dipalsukan lewat jaringan seluler.</li>
-<li><strong>Backend Django & PostgreSQL:</strong> Server Django Python berperan sebagai broker ingestion pusat, menyimpan log time-series historis di PostgreSQL dan menampilkan metrik perjalanan interaktif, grafik konsumsi BBM, dan log deteksi pengisian ulang.</li>
+<li><strong>Backend Django & PostgreSQL:</strong> Server Django Python berperan sebagai broker ingestion pusat, menyimpan log time-series historis di PostgreSQL dan menampilkan metrik perjalanan interaktif serta grafik konsumsi BBM di dashboard.</li>
 </ul>
 
 <h2>Hasil & Dampak</h2>
 <p>Sistem dipasang dan diuji jalan di seluruh Bandung dalam lalu lintas padat dan kondisi jalan tol:</p>
 <ul>
-<li><strong>Nol Lonjakan Sloshing:</strong> Filter 3 tahap sepenuhnya menghilangkan penurunan palsu saat pengereman dan akselerasi keras.</li>
-<li><strong>Deteksi Pengisian Instan:</strong> Saat tutup tangki dibuka dan bensin ditambahkan, filter mengenali kenaikan monotonik yang cepat dalam 3 detik dan mencatat peristiwa pengisian yang terverifikasi.</li>
-<li><strong>Metrik yang Bisa Ditindaklanjuti:</strong> Berhasil menyediakan metrik km/L yang akurat, memungkinkan pengendara melihat korelasi langsung antara agresivitas gas dan pengeluaran BBM.</li>
+<li><strong>Angka, Bukan Perkiraan:</strong> Sisa bahan bakar terbaca dalam liter dan persen di LCD, menggantikan bar/jarum bawaan motor.</li>
+<li><strong>Efisiensi Terlihat:</strong> Jarak tempuh dari GPS dan bahan bakar terpakai menghasilkan metrik efisiensi (km/L) yang bisa dipantau pengendara.</li>
+<li><strong>Terpantau dari Dashboard:</strong> Telemetri yang sama tampil di dashboard monitoring, lengkap dengan grafik level BBM dan efisiensi.</li>
 </ul>
 </article>
-<div class="tags"><p>Tag: ESP32 · C++ PlatformIO · ADS1115 · Median Filter · EMA · MQTT TLS · Django · PostgreSQL · Capstone UNIKOM</p></div>
+<div class="tags"><p>Tag: ESP32 · C++ PlatformIO · ADS1115 · Indikator BBM Digital · MQTT TLS · Django · PostgreSQL · Capstone UNIKOM</p></div>
 <footer class="site"><div class="in">
 <div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">Insinyur IoT &amp; Embedded · Pengembang Mobile · System Analyst Bersertifikat</p></div>
 <a class="cta" href="mailto:hilmyad27@gmail.com">Hubungi saya</a>
