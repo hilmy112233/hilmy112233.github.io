@@ -90,6 +90,19 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 </ul>
 <p>Saya membangun seluruh pipeline dari nol: desain skematik, kalibrasi pembagi tegangan, firmware C++ kustom di PlatformIO, algoritma pemrosesan sinyal bertingkat, kunci kriptografi TLS, arsitektur backend Django, dan pemodelan time-series PostgreSQL.</p>
 
+<figure>
+<img src="thesis-lcd.jpg" alt="Kotak LCD telemetri BBM di motor menampilkan tangki 100 persen dan bahan bakar terpakai 0,00 liter" loading="lazy" decoding="async">
+<figcaption>LCD di motor menampilkan level tangki dan bahan bakar terpakai secara langsung.</figcaption>
+</figure>
+<figure>
+<img src="thesis-dashboard.png" alt="Dashboard monitoring BBM real-time dengan grafik level bahan bakar dan efisiensi" loading="lazy" decoding="async">
+<figcaption>Dashboard monitoring real-time: level BBM, efisiensi, dan grafik telemetri.</figcaption>
+</figure>
+<figure>
+<img src="thesis-board.jpg" alt="Rangkaian ESP32 dengan modul sensor terpasang di motor" loading="lazy" decoding="async">
+<figcaption>Rangkaian ESP32 dan modul sensor yang terpasang di motor.</figcaption>
+</figure>
+
 <h2>Arsitektur Hardware & Penginderaan Resolusi Tinggi</h2>
 <p>ADC internal ESP32 standar terkenal non-linear dan menderita noise elektris internal yang signifikan, terutama saat radio Wi-Fi dan Bluetooth sedang memancar. Mengandalkan ADC 12-bit internal ESP32 untuk sensor lengan pelampung 0–5V yang berfluktuasi akan menghasilkan pembacaan yang tak terduga.</p>
 <p>Untuk mengatasinya, saya merancang frontend akuisisi sinyal khusus:</p>
