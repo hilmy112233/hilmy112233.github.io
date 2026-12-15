@@ -1,9 +1,9 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="Mengembangkan Arjuna Mobile di PT Lattice Teknologi Mandiri: layout responsif lintas perangkat, manajemen state Provider, dan pemindaian barcode optik real-time untuk operasional enterprise.">
+<meta name="description" content="Pengembangan Aplikasi Mobile Manufaktur Pabrik BAPP (Arjuna Mobile) selama magang di PT Lattice Teknologi Mandiri: Flutter dan Dart, pemindaian kode QR, integrasi timbangan digital, dan REST API.">
 <meta property="og:title" content="Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="Mengembangkan Arjuna Mobile di PT Lattice Teknologi Mandiri: layout responsif lintas perangkat, manajemen state Provider, dan pemindaian barcode optik real-time untuk operasional enterprise.">
+<meta property="og:description" content="Pengembangan Aplikasi Mobile Manufaktur Pabrik BAPP (Arjuna Mobile) selama magang di PT Lattice Teknologi Mandiri: Flutter dan Dart, pemindaian kode QR, integrasi timbangan digital, dan REST API.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -72,18 +72,28 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <div class="masthead">
 <p class="eyebrow">Pengembangan Mobile Enterprise · Magang</p>
 <h1 class="title">Pelacakan Inventaris Siap Lapangan dengan Flutter & Clean Architecture</h1>
-<p class="deck">Membangun aplikasi enterprise Arjuna Mobile di PT Lattice Teknologi Mandiri: manajemen state modular dengan Provider, pemindaian barcode optik, dan sinkronisasi RESTful.</p>
+<p class="deck">Pengembangan Aplikasi Mobile Manufaktur Pabrik BAPP — Arjuna Mobile yang dibangun selama magang di PT Lattice Teknologi Mandiri, dengan pemindaian kode QR, integrasi timbangan digital, dan konektivitas backend.</p>
 </div>
 <div class="summary"><div class="box">
 <div><b>Masalahnya</b><p>Petugas gudang lapangan butuh aplikasi mobile yang intuitif dan tahan gangguan untuk melacak serta memverifikasi barang fisik di lokasi pada berbagai perangkat Android, menggantikan catatan kertas yang merepotkan dan pencarian manual yang lambat.</p></div>
-<div><b>Yang saya kerjakan</b><p>Frontend Mobile Developer untuk Arjuna Mobile memakai Flutter dan Dart. Menerapkan arsitektur modular yang bersih, manajemen state Provider, pemindaian barcode/QR optik berkecepatan tinggi dengan mobile_scanner, dan integrasi layanan API RESTful berbasis token.</p></div>
+<div><b>Yang saya kerjakan</b><p>Mengembangkan frontend aplikasi mobile manufaktur untuk Pabrik BAPP menggunakan Flutter dan Dart, termasuk komponen UI yang dapat digunakan kembali, integrasi REST API (HTTP GET dan POST), pemindaian kode QR dengan kamera, serta integrasi timbangan digital dan pemrosesan data berat.</p></div>
 <div><b>Hasilnya</b><p>Menghasilkan aplikasi klien yang mulus dan responsif, diuji pada berbagai kerapatan layar Android, mempercepat verifikasi barang di lokasi dan memastikan nol konflik mutasi state.</p></div>
 </div></div>
 <article>
 <hr />
 <h2>Latar Belakang</h2>
 <p>Dalam logistik dan manajemen aset enterprise, efisiensi bergantung pada seberapa cepat petugas lapangan bisa memverifikasi inventaris fisik terhadap database terpusat. Entri data manual atau antarmuka yang lambat menyebabkan penumpukan pekerjaan, kesalahan ketidakcocokan, dan kelelahan operator di lingkungan gudang yang sibuk.</p>
-<p>Selama magang di <strong>Leapfactor – PT Lattice Teknologi Mandiri</strong> (Bandung, Indonesia), saya bergabung dengan tim pengembangan mobile untuk membangun <strong>Arjuna Mobile</strong>, aplikasi Android enterprise yang dirancang agar pelacakan barang, verifikasi aset, dan mutasi status inventaris menjadi cepat, intuitif, dan minim kesalahan.</p>
+<p>Mengembangkan frontend aplikasi mobile manufaktur untuk <strong>Pabrik BAPP</strong> selama magang di <strong>PT Lattice Teknologi Mandiri</strong>. Aplikasi ini — <strong>Arjuna Mobile</strong> — dirancang untuk mendukung proses operasional manufaktur melalui pemindaian kode QR, integrasi timbangan digital, dan konektivitas backend.</p>
+
+<h2>Kontribusi Utama</h2>
+<ul>
+<li>Mengembangkan antarmuka aplikasi mobile menggunakan Flutter dan Dart berdasarkan desain dan kebutuhan proyek yang diberikan.</li>
+<li>Mengimplementasikan komponen UI yang dapat digunakan kembali dan layar-layar aplikasi.</li>
+<li>Mengintegrasikan REST API menggunakan metode HTTP GET dan POST untuk mengambil dan mengirim data aplikasi.</li>
+<li>Mengimplementasikan fungsi kamera untuk pemindaian kode QR guna mendukung identifikasi produk dan pemrosesan data.</li>
+<li>Mengintegrasikan timbangan digital dengan aplikasi mobile untuk menangkap pengukuran berat secara otomatis selama proses penimbangan.</li>
+<li>Mengimplementasikan pemrosesan data berat untuk mendukung operasional manufaktur.</li>
+</ul>
 
 <h2>Peran Saya</h2>
 <ul>
@@ -146,7 +156,7 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 </figure>
 </div>
 </article>
-<div class="tags"><p>Tag: Flutter · Dart · Provider · mobile_scanner · Clean Architecture · RESTful API · PT Lattice Teknologi Mandiri</p></div>
+<div class="tags"><p>Tag: Flutter · Dart · Provider · mobile_scanner · Clean Architecture · RESTful API · Pabrik BAPP · PT Lattice Teknologi Mandiri</p></div>
 <footer class="site"><div class="in">
 <div><b>Hilmy Abdurrahman Darmawan</b><p style="margin:4px 0 0;font-size:15px;color:#CFE0D7">Insinyur IoT &amp; Embedded · Pengembang Mobile · System Analyst Bersertifikat</p></div>
 <a class="cta" href="mailto:hilmyad27@gmail.com">Hubungi saya</a>
