@@ -1,9 +1,9 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan</title>
-<meta name="description" content="Studi kasus UI/UX: dua antarmuka untuk sistem banjir dan tangki air &mdash; panel dinding LVGL dua layar untuk ESP32-P4, dan aplikasi pendamping seluler 25 layar &mdash; beserta alasan di balik keduanya.">
-<meta property="og:title" content="Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan">
-<meta property="og:description" content="Studi kasus UI/UX: dua antarmuka untuk sistem banjir dan tangki air &mdash; panel dinding LVGL dua layar untuk ESP32-P4, dan aplikasi pendamping seluler 25 layar &mdash; beserta alasan di balik keduanya.">
+<title>Desain Antarmuka Aplikasi Flood &amp; Water Tank — Hilmy Abdurrahman Darmawan</title>
+<meta name="description" content="Studi kasus UI/UX: desain antarmuka aplikasi mobile untuk sistem pemantauan banjir dan tangki air &mdash; 32 frame Figma untuk dua staf lapangan non-teknis &mdash; beserta alasan di balik keputusannya.">
+<meta property="og:title" content="Desain Antarmuka Aplikasi Flood &amp; Water Tank — Hilmy Abdurrahman Darmawan">
+<meta property="og:description" content="Studi kasus UI/UX: desain antarmuka aplikasi mobile untuk sistem pemantauan banjir dan tangki air &mdash; 32 frame Figma untuk dua staf lapangan non-teknis &mdash; beserta alasan di balik keputusannya.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><style>
 :root{--green:#1F4D3A;--rust:#A65A1B;--cream:#F3F5F4;--ink:#18221D;--soft:#34423B;--line:#DCE4DF}
 *{box-sizing:border-box}
@@ -82,14 +82,14 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Hilmy Abdurrahman Darmawan — insinyur IoT dan embedded, pengembang seluler, analis sistem bersertifikat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Merancang Layar Sebelum Sistemnya — Hilmy Abdurrahman Darmawan">
+<meta name="twitter:title" content="Desain Antarmuka Aplikasi Flood &amp; Water Tank — Hilmy Abdurrahman Darmawan">
 <meta name="twitter:image" content="https://hilmy112233.github.io/assets/og-card.png">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/og-card.png">
 </head><body>
 <div class="bar"><header class="site"><a class="nm" href="../../index.html">Hilmy Abdurrahman Darmawan</a>
 <nav><a href="../../projects.html">← Semua proyek</a><a href="../../index.html#work">Perjalanan</a><a href="../../index.html#contact">Kontak</a><a href="../../assets/CV_Hilmy_Abdurrahman_Darmawan.pdf">CV</a></nav></header></div>
-<div class="masthead"><p class="eyebrow">Studi kasus UI/UX</p><h1 class="title">Merancang Layar Sebelum Sistemnya</h1><p class="deck">Pemantauan Banjir &amp; Tangki Air — lapisan antarmuka, dirancang dua kali: panel dinding ESP32-P4 untuk dua orang yang tidak akan pernah membuka aplikasi, dan aplikasi pendamping 25 layar untuk orang yang merawat sistemnya.</p></div><div class="summary"><div class="box"><div><b>Peran saya</b><p>Desain UI/UX — alur layar, tata letak, sistem visual, dan model interaksi. Firmware, jaringan sensor, dan enclosure dikerjakan oleh anggota tim Aligness lainnya.</p></div><div><b>Yang saya rancang</b><p>Dua permukaan. Antarmuka dua layar untuk panel dinding 7 inci — menu beranda dengan dua entri besar dan dashboard sekali lihat — plus aplikasi pendamping seluler lengkap di Figma: 25 layar mencakup autentikasi, beranda dan status, pemasangan perangkat, serta pengaturan.</p></div><div><b>Hasil</b><p>Desain panel sudah dirilis, terpasang, dan berjalan di rumah setiap hari — layar-layar di bawah ini adalah foto perangkat aslinya. Aplikasinya sudah dirancang dan dispesifikasikan tetapi belum dibangun.</p></div></div></div><article><hr />
+<div class="masthead"><p class="eyebrow">Studi kasus UI/UX</p><h1 class="title">Desain Antarmuka Aplikasi Flood &amp; Water Tank</h1><p class="deck">Pemantauan Banjir &amp; Tangki Air — kontribusi saya adalah desain antarmuka aplikasi mobile-nya: 32 frame agar dua staf lapangan non-teknis bisa memantau status banjir dan tangki air dari ponsel. Panel dinding dan perangkat kerasnya dikerjakan tim.</p></div><div class="summary"><div class="box"><div><b>Peran saya</b><p>Desain UI/UX aplikasi mobile — alur layar, tata letak, sistem visual, dan model interaksi. Panel dinding, firmware, jaringan sensor, dan enclosure dikerjakan oleh anggota tim Aligness lainnya.</p></div><div><b>Yang saya rancang</b><p>Antarmuka aplikasi mobile saja, lengkap di Figma: 32 frame mencakup autentikasi, beranda dan status, pemasangan perangkat, serta pengaturan. Saya tidak merancang antarmuka panel dindingnya.</p></div><div><b>Hasil</b><p>Aplikasinya sudah dirancang dan dispesifikasikan penuh tetapi belum dibangun. Sistem panelnya sendiri sudah terpasang dan berjalan harian, dikerjakan tim.</p></div></div></div><article><hr />
 <h2>Latar belakang</h2>
 <p>Ada dua hal yang sering bermasalah di rumah saya.</p>
 <p>Saat hujan deras, teras depan banjir, dan seseorang harus menyeret pompa air keluar dan menyedotnya dengan tangan. Masalah kedua lebih sunyi tetapi lebih sering terjadi: ada dua tangki air, dan mengisinya berarti berdiri di depan keran dan memindahkan aliran dari satu tangki ke tangki lain begitu yang pertama penuh — dan satu-satunya cara tahu sudah penuh adalah pergi melihatnya.</p>
@@ -97,83 +97,18 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <p>Orang-orang di rumah saya adalah orang tua saya. Usia mereka sudah cukup sehingga "keluar saat hujan badai dan memasang pompa" dan "naik memeriksa tangki, lalu memutar keran" bukan permintaan kecil.</p>
 <p>Kalimat terakhir itu adalah seluruh ringkasan desainnya. Bukan <em>rancang antarmuka smart home</em>. Rancang sesuatu yang benar-benar akan dipakai orang tua saya. Dan itu langsung menyingkirkan jawaban yang paling jelas.</p>
 <p>Jawaban paling jelas adalah aplikasi ponsel. Lebih murah, lebih cepat dibangun, dan sebagian besar proyek IoT berhenti di situ. Tapi aplikasi mengandaikan pengguna yang mau memasangnya, merawat pembaruannya, mengingat ikonnya, dan membukanya sebelum benar-benar butuh. Orang tua saya tidak akan melakukan itu, dan saya tidak menyalahkan mereka. Yang akan mereka pakai adalah benda di dinding yang selalu menampilkan jawabannya, dengan tombol yang ditekan.</p>
-<p>Jadi panel adalah permukaan utamanya, dan itulah yang dirilis. Aplikasinya tetap ada — saya merancang seluruh 25 layarnya — tetapi sebagai pendamping untuk keadaan saat tidak ada orang di rumah, bukan sebagai sesuatu yang harus diingat orang tua saya. Urutan itu adalah inti argumennya, dan sisa halaman ini membahas kedua permukaan dalam urutan tersebut.</p>
+<p>Panel dinding itu dikerjakan tim. Bagian saya adalah aplikasi mobile pendampingnya — saya merancang antarmukanya, 32 frame — untuk keadaan saat tidak ada orang di rumah, supaya status banjir dan tangki tetap bisa dipantau dari ponsel. Sisa halaman ini membahas desain aplikasi itu.</p>
 <blockquote>Antarmukanya lebih dulu, dan semua yang lain dibangun untuk memasoknya.</blockquote>
 <h2>Peran saya, secara tepat</h2>
-<p>Ini proyek tim dan saya ingin batasannya jujur, karena bagian yang menarik justru sempit dan spesifik.</p>
-<ul>
-<li><strong>Saya merancang kedua antarmuka.</strong> Panel dinding — alur layar, tata letak, kosakata status, sistem warna dan tipografi, model interaksi, serta keadaan yang harus dilewati setiap layar. Dan aplikasi pendamping seluler secara utuh: 25 layar dalam empat alur. Itulah pekerjaan yang dijelaskan di bawah.</li>
-<li><strong>Sisanya bukan saya yang bangun.</strong> Firmware ESP32, node sensor, saluran MQTT, enclosure panel, dan implementasi LVGL dikerjakan oleh anggota Aligness lainnya — Dede Sopian antara lain pada pekerjaan board dan dukungan firmware. Desainnya diserahkan kepada mereka dan diimplementasikan di perangkat.</li>
-</ul>
-<p>Jadi pertanyaan yang benar-benar saya pegang adalah: apa yang dilihat setiap operator, dalam urutan apa, sebesar apa, dan apa yang dikatakan layar ketika kabarnya buruk.</p>
-<h2>Batasan yang membentuk semuanya</h2>
-<p>Panel dinding bukan ponsel. Perbedaannya bukan soal estetika, melainkan fisik, dan itu menentukan setiap angka dalam desainnya.</p>
-<table>
-<thead>
-<tr><th>Batasan</th><th>Yang dipaksanya</th></tr>
-</thead>
-<tbody>
-<tr><td>Dibaca dari jarak 1.5–2 m sambil berdiri</td><td data-label="Yang dipaksanya">Huruf cukup besar untuk dibaca tanpa mendekat; tidak ada paragraf di mana pun pada dashboard</td></tr>
-<tr><td>Silau dari jendela, ditambah teras yang menyala di malam hari</td><td data-label="Yang dipaksanya">Kontras tinggi, isian solid, tanpa garis rambut tipis, tanpa abu-abu di atas abu-abu berkontras rendah</td></tr>
-<tr><td>Dioperasikan dengan ibu jari, kadang dalam keadaan basah</td><td data-label="Yang dipaksanya">Dua tujuan di menu beranda, bukan bilah navigasi; area sentuh besar; tanpa gulir</td></tr>
-<tr><td>Operator yang tidak akan membaca petunjuk</td><td data-label="Yang dipaksanya">Setiap kontrol menampilkan keadaannya sendiri saat ini; tidak ada yang perlu diingat</td></tr>
-<tr><td>Penglihatan warna tidak bisa dijamin</td><td data-label="Yang dipaksanya">Status berupa kata plus ikon plus warna — tidak pernah warna saja</td></tr>
-</tbody>
-</table>
-<h2>Dua layarnya</h2>
-<h3>1. Menu beranda — dua pintu, tidak ada yang lain</h3>
-<p>Layar pertama bukan dashboard. Ia adalah pilihan, dan hanya ada dua hal yang bisa dipilih: tangki air, dan banjir.</p>
-<figure><img src="image.png" alt="Menu beranda panel dinding: waktu dan tanggal, tanda Aligness, dan dua tombol besar berlabel WATER TANK MONITORING dan FLOOD MONITORING" loading="lazy" decoding="async" width="1040" height="795"><figcaption>Beranda. Satu warna, satu tanda merek, dua tujuan — dan jam di sudutnya.</figcaption></figure>
-<p>Alasannya, diurutkan menurut seberapa besar pengaruhnya:</p>
-<ul>
-<li><strong>Dua tombol, bukan daftar.</strong> Sistem ini hanya menjawab dua pertanyaan. Daftar berisi dua item adalah daftar yang harus dibaca; dua tombol adalah dua sasaran yang langsung ditekan.</li>
-<li><strong>Bertumpuk dan berbobot sama.</strong> Tidak ada primer dan tidak ada sekunder, karena mana yang lebih penting bergantung pada cuaca dan panel tidak berhak menebak. Keduanya cukup tinggi untuk ditekan dengan ibu jari tanpa membidik.</li>
-<li><strong>Label dengan kata biasa.</strong> <em>Water Tank Monitoring</em> dan <em>Flood Monitoring</em>, ditulis lengkap dalam ukuran penuh. Tidak ada kotak berisi ikon saja, tidak ada singkatan, tidak ada lambang berbentuk rumah yang harus ditafsirkan.</li>
-<li><strong>Satu warna jenuh, dipakai sebagai identitas.</strong> Seluruh layar adalah satu bidang sian dengan kartu putih di atasnya. Dari seberang ruangan Anda mengenali layarnya sebelum membaca satu kata pun — dan tampilannya sama sekali tidak mirip dashboard putih, jadi Anda selalu tahu sedang di layar mana.</li>
-<li><strong>Waktu dan tanggal selalu terlihat.</strong> Kanan atas, tidak mungkin terlewat, karena panel dipasang di tempat yang biasanya ditempati jam dinding. Perangkat yang berguna saat tidak ada masalah adalah perangkat yang tetap tercolok.</li>
-<li><strong>Tanpa pengaturan, tanpa riwayat, tanpa grafik.</strong> Semua itu adalah hal yang bisa tertekan tanpa sengaja.</li>
-</ul>
-<h3>2. Layar banjir — sekali lihat, satu putusan</h3>
-<figure><img src="image-1.png" alt="Dashboard panel dinding: tanggal, kotak cuaca 24 derajat bertuliskan Cuaca Cerah, kartu Pump Control gelap dengan sakelar, dan bagian Potensi Bencana bertuliskan NORMAL berwarna hijau di samping ilustrasi rumah" loading="lazy" decoding="async" width="939" height="1040"><figcaption>Dashboard-nya. Cuaca di kiri, satu-satunya kontrol yang penting di kanan, putusannya di bawah.</figcaption></figure>
-<p>Inilah yang terbuka saat tombol FLOOD MONITORING ditekan. Tata letaknya dibaca dari kiri atas ke kanan bawah, mengikuti urutan berpikir penghuni rumah:</p>
-<ol>
-<li><strong>Hari apa ini.</strong> Orientasi sebelum informasi.</li>
-<li><strong>Bagaimana cuacanya.</strong> 24°, cerah, dengan kondisinya dituliskan — inilah masukan yang memprediksi banjir, jadi posisinya di atas putusan.</li>
-<li><strong>Sakelar pompa.</strong> Satu-satunya kontrol di layar, di dalam kartu gelap supaya terpisah dari yang lain, menampilkan keadaannya sendiri sebagai sakelar yang terlihat fisik. Kalau menyala, Anda bisa melihatnya menyala dari pintu.</li>
-<li><strong>Potensi Bencana — NORMAL.</strong> Putusannya. Satu kata, berwarna hijau, dengan ikon perisai centang, dan satu baris keterangan singkat di bawahnya yang menyebut angka di baliknya: 24 °C, kelembapan 72%, terus pantau.</li>
-</ol>
-<p>Pilihan katanya lebih penting daripada kelihatannya. <em>Potensi Bencana</em> — bukan <em>Status Banjir</em>, karena panel sedang membuat klaim ke depan, bukan melaporkan kondisi saat ini. "Normal" adalah putusan; "0 cm" adalah pengukuran yang harus ditafsirkan sendiri oleh operator.</p>
-<p>Ilustrasi rumahnya juga bekerja, dan di sinilah saya menduga seorang desainer akan berbeda pendapat dengan saya. Ilustrasi itu dekoratif — ia tidak berubah mengikuti ketinggian air. Yang didapat darinya adalah bentuk yang pertama ditangkap mata dan dibaca sebagai <em>rumah</em>, sehingga putusan di sebelahnya terasa tentang rumah itu, bukan tentang sebuah sensor. Di layar yang tidak punya gambar lain, ilustrasi itu juga yang membuat panel terasa seperti peralatan rumah tangga alih-alih konsol debug.</p>
-<p>Yang tidak dilakukannya adalah menyesuaikan diri ke keadaan buruk. Belum ada versi banjir dari ilustrasi itu, dan justru itulah jenis celah yang baru terlihat saat pertama kali layar harus menyampaikan sesuatu yang mendesak.</p>
-<h2>Keputusan yang saya pertahankan</h2>
-<table>
-<thead>
-<tr><th>Pertanyaan</th><th>Keputusan</th><th>Alasan</th></tr>
-</thead>
-<tbody>
-<tr><td>Bagaimana orang mencapai layar tangki?</td><td data-label="Keputusan">Satu tombol besar di sebuah menu</td><td data-label="Alasan">Tidak ada yang perlu dipelajari, tidak ada yang perlu digulir, tidak ada yang bisa salah tekan</td></tr>
-<tr><td>Bagaimana status dibaca dari seberang ruangan?</td><td data-label="Keputusan">Kata + warna + ikon, tidak pernah grafik</td><td data-label="Alasan">"NORMAL" dengan perisai hijau lebih cepat dipahami daripada grafik apa pun pada jarak 2 m</td></tr>
-<tr><td>Di mana cuaca diletakkan?</td><td data-label="Keputusan">Di atas putusan, seukuran kartu pompa</td><td data-label="Alasan">Hujan adalah sebabnya; bacaan risiko adalah akibatnya. Sebab lebih dulu.</td></tr>
-<tr><td>Bagaimana pompa dikendalikan?</td><td data-label="Keputusan">Sakelar yang selalu menampilkan keadaannya sendiri</td><td data-label="Alasan">Satu-satunya tindakan tak terbalikkan dalam sistem ini seharusnya terlihat seperti sakelar lampu, bukan item menu</td></tr>
-<tr><td>Bahasa apa?</td><td data-label="Keputusan">Indonesia untuk operator, pil EN untuk demo</td><td data-label="Alasan">Orang yang tinggal dengan alat ini membaca bahasa Indonesia; tamu dan peninjau tidak</td></tr>
-<tr><td>Apa yang sengaja tidak ada?</td><td data-label="Keputusan">Riwayat, grafik, detail per tangki, pengaturan</td><td data-label="Alasan">Setiap widget tambahan dibayar dengan kemampuan sekali lihat, dan operator tidak akan pernah memakainya</td></tr>
-</tbody>
-</table>
-<h2>Yang akan saya ubah berikutnya</h2>
-<p>Menuliskannya dengan jujur lebih berguna daripada layar yang bersih.</p>
-<ul>
-<li><strong>Kedua layar tidak sepakat soal bahasa.</strong> Menu beranda sepenuhnya bahasa Inggris — <em>WATER TANK MONITORING</em>, <em>FLOOD MONITORING</em>, <em>SEP 21 MON</em> — sementara layar banjir berbahasa Indonesia (<em>Cuaca Cerah</em>, <em>Potensi Bencana</em>, <em>Senin, 21 September 2026</em>) dengan bahasa Inggris bocor lewat <em>Pump Control</em>. Pil <em>EN</em> di sudut menyiratkan adanya sakelar yang sebenarnya tidak membalik semuanya. Bagi operator yang hanya membaca satu bahasa, itu dua kosakata untuk satu perangkat. Hal pertama yang akan saya perbaiki: satu bahasa per build, dan pil itu mengganti semuanya atau tidak sama sekali.</li>
-<li><strong>Bacaan FPS dan CPU masih terlihat.</strong> Kanan bawah, di tangkapan layar versi rilis. Berguna saat pengembangan, salah di dinding — itu satu-satunya teks di panel yang tidak bisa ditindaklanjuti penghuni rumah.</li>
-<li><strong>Tidak ada mode otomatis/manual yang terlihat.</strong> Sakelar pompa menyiratkan kendali manual, padahal sistem juga menyalakan pompa sendiri, dan operator tidak punya cara melihat sedang di mode mana. Itu keadaan yang seharusnya diberikan antarmuka kepada pengguna, dan saat ini belum diberikan.</li>
-<li><strong>Peringatan belum dirancang di panel.</strong> Panel hanya bisa memberi tahu kalau Anda berdiri di depannya, yang justru kegagalan persis dari masalah awalnya. Aplikasi punya layar Messages yang menangani keadaan saat tidak ada orang di rumah, tetapi panelnya sendiri masih belum punya buzzer dengan pola yang dirancang — itulah layar yang hilang di dinding, bukan di aplikasi.</li>
-<li><strong>Layar tangki belum terekam di sini.</strong> Layar itu ada di perangkat dan mengikuti aturan yang sama: ketinggian sebagai angka besar, tangki sebagai bentuk, dan satu kata keadaan. Saya akan menambahkannya begitu punya foto yang bersih.</li>
-</ul>
-<h2>Permukaan kedua: aplikasi seluler</h2>
-<p>Panel dinding bukan keseluruhan desainnya. Sistem yang sama punya aplikasi pendamping, dan aplikasi itu ada karena panel tidak bisa melakukan tiga hal: ia tidak bisa mengikuti Anda keluar ruangan, ia tidak bisa menunjukkan apa yang terjadi Selasa lalu, dan ia tidak bisa dikonfigurasi tanpa berdiri di depannya.</p>
-<p>Jadi aplikasi dirancang untuk orang yang berbeda dari pengguna panel. Panel untuk orang tua saya, yang ingin satu putusan dan satu sakelar. Aplikasi untuk siapa pun yang merawat sistem — jadwal, pemasangan perangkat, ambang batas, riwayat. Merancang keduanya membuat pemisahannya jelas, dan itulah hal paling berguna yang saya bawa dari proyek ini: <strong>satu sistem, dua pengguna, dua antarmuka, dan tidak satu pun dari keduanya boleh mencoba melayani keduanya.</strong></p>
+<p>Ini proyek tim dan saya ingin batasannya jujur, karena bagian yang menarik justru sempit dan spesifik. <strong>Saya hanya merancang antarmuka aplikasi mobile-nya</strong> — alur layar, tata letak, kosakata status, sistem warna dan tipografi, model interaksi, serta keadaan yang harus dilewati setiap layar: 32 frame dalam empat alur. Saya tidak merancang antarmuka panel dindingnya.</p>
+<p>Sisanya bukan saya yang bangun. Panel dinding, firmware, node sensor, saluran MQTT, dan enclosure dikerjakan oleh anggota Aligness lainnya — Dede Sopian antara lain pada pekerjaan board dan dukungan firmware.</p>
+<p>Jadi pertanyaan yang benar-benar saya pegang adalah: apa yang dilihat pengguna aplikasi, dalam urutan apa, sebesar apa, dan apa yang dikatakan layar ketika kabarnya buruk.</p>
+<h2>Aplikasi seluler yang saya rancang</h2>
+<p>Sistem yang sama punya aplikasi pendamping, dan aplikasi itu ada karena panel di dinding tidak bisa melakukan tiga hal: ia tidak bisa mengikuti Anda keluar ruangan, ia tidak bisa menunjukkan apa yang terjadi Selasa lalu, dan ia tidak bisa dikonfigurasi tanpa berdiri di depannya. Antarmuka aplikasi inilah yang saya rancang.</p>
+<p>Jadi aplikasi dirancang untuk orang yang berbeda dari pengguna panel. Panel untuk orang tua saya, yang ingin satu putusan dan satu sakelar. Aplikasi untuk siapa pun yang merawat sistem — jadwal, pemasangan perangkat, ambang batas, riwayat. Pembedaan itu yang paling berguna yang saya bawa dari proyek ini: <strong>satu sistem, dua pengguna — dan aplikasi yang saya rancang harus melayani penggunanya sendiri, bukan meniru panel.</strong></p>
 
 <h3>Isi filenya</h3>
-<p>25 layar, sudah dihitung: sembilan untuk autentikasi, tujuh untuk kelompok beranda dan status, lima untuk pemasangan perangkat, dan empat untuk pengaturan. Semuanya ditampilkan di bawah.</p>
+<p>32 frame, sudah dihitung: sembilan untuk autentikasi, tujuh untuk kelompok beranda dan status, lima untuk pemasangan perangkat, dan empat untuk pengaturan. Semuanya ditampilkan di bawah.</p>
 <table>
 <thead>
 <tr><th>Alur</th><th>Layar</th><th>Yang dicakup</th></tr>
@@ -185,7 +120,7 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <tr><td>Pengaturan</td><td data-label="Layar">4 &mdash; Settings, Setup Devices, Assistance, Settings dengan modal konfirmasi</td><td data-label="Yang dicakup">Daftar perangkat, bantuan, dan pola tindakan destruktif. Logout mendapat Batal / Log out alih-alih satu tombol.</td></tr>
 </tbody>
 </table>
-<p>Satu hal yang perlu dicatat tentang kumpulan ini: <strong>delapan dari dua puluh lima itu keadaan modal, bukan layar.</strong> Konfirmasi pendaftaran, pemberitahuan tautan reset, pemberitahuan kata sandi berubah, konfirmasi simpan, prompt keluar, dan tiga langkah alur pemasangan semuanya adalah layar dasar yang sama dengan kartu di atasnya. Saya menggambarnya sebagai frame terpisah karena begitulah keadaan itu ditinjau, tetapi masing-masing hanya satu layar di dalam build — dan itu cara menghitung yang jujur kalau yang Anda pedulikan adalah seberapa banyak kerja yang benar-benar harus dilakukan aplikasinya.</p>
+<p>Satu hal yang perlu dicatat tentang kumpulan ini: <strong>delapan di antaranya itu keadaan modal, bukan layar.</strong> Konfirmasi pendaftaran, pemberitahuan tautan reset, pemberitahuan kata sandi berubah, konfirmasi simpan, prompt keluar, dan tiga langkah alur pemasangan semuanya adalah layar dasar yang sama dengan kartu di atasnya. Saya menggambarnya sebagai frame terpisah karena begitulah keadaan itu ditinjau, tetapi masing-masing hanya satu layar di dalam build — dan itu cara menghitung yang jujur kalau yang Anda pedulikan adalah seberapa banyak kerja yang benar-benar harus dilakukan aplikasinya.</p>
 <h3>Setiap layar</h3>
 <p>Diekspor langsung dari filenya, dikelompokkan menurut alur. Keterangannya milik saya dan menyebut apa yang dilakukan setiap frame, bukan bagaimana tampilannya.</p>
 
@@ -234,7 +169,7 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 
 </div>
 <h3>Apa yang dilakukan layar beranda</h3>
-<p>Layar beranda adalah tempat kedua permukaan bertemu, jadi layar inilah yang layak dijelaskan — dan satu-satunya tempat saya menyimpang dari panel alih-alih menyalinnya.</p>
+<p>Layar beranda adalah tempat aplikasi bertemu sistemnya, jadi layar inilah yang layak dijelaskan — dan tempat saya menyimpang dari tampilan panel alih-alih menyalinnya.</p>
 <ul>
 <li><strong>Warna tingkat keparahan pindah ke umpan peristiwa.</strong> Di panel, warna tinggal di kartu status, karena kartunya <em>adalah</em> statusnya. Di ponsel, kartunya adalah kotak perangkat — masing-masing bernama, masing-masing bersakelar — sehingga keparahan tidak punya tempat duduk. Ia duduk di daftar Messages: Tank 1 pada 20% dan Tank 2 pada 15% berwarna merah, Surface Water pada 75% hijau, pintu tertutup dan colokan 10 W berwarna kuning. Prinsip yang sama dengan <em>Potensi Bencana</em>, dipindahkan ke tempat orang benar-benar memindai apa yang salah.</li>
 <li><strong>Setiap pesan membawa stempel waktunya sendiri.</strong> "Apr 22, 2025, 15:25:00" di bawah setiap entri di umpan. Di luar ruangan, nilai tanpa waktu hanyalah tebakan, dan panel tidak punya masalah itu karena Anda bisa melihat sendiri apakah sedang hujan.</li>
@@ -243,7 +178,7 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <li><strong>Umpan peristiwa adalah fitur yang hilang dari panel.</strong> Messages mendaftar persis apa yang tidak bisa dilakukan panel: "Tank 1 Water Level is 20%", "Door is closed", "Smart Plug Power is 10 W", masing-masing dengan stempel waktu. Inilah jalur peringatan yang saya tandai belum dirancang di panel, dan di sini ia ada.</li>
 </ul>
 
-<h3>Keputusan desain yang dibagi dengan panel</h3>
+<h3>Keputusan desain aplikasi, dibandingkan panel tim</h3>
 <table>
 <thead>
 <tr><th>Keputusan</th><th>Di panel</th><th>Di aplikasi</th></tr>
@@ -252,7 +187,7 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 <tr><td>Bagaimana status dikodekan</td><td data-label="Di panel">Kata + warna + ikon, pada kartu status itu sendiri</td><td data-label="Di aplikasi">Baris berwarna di umpan peristiwa, masing-masing dengan nilai dan stempel waktu</td></tr>
 <tr><td>Tindakan utama</td><td data-label="Di panel">Sakelar pompa, diisolasi dalam kartu gelap</td><td data-label="Di aplikasi">Sakelar yang sama, bentuk sama, penempatan sama di kartu perangkat</td></tr>
 <tr><td>Tindakan destruktif</td><td data-label="Di panel">Tidak ada di panel, dan itu memang disengaja</td><td data-label="Di aplikasi">Hanya logout, dan ia mendapat modal dengan Batal / Log out alih-alih satu tombol</td></tr>
-<tr><td>Mode gelap</td><td data-label="Di panel">Tidak berlaku — layar dinding yang selalu menyala</td><td data-label="Di aplikasi">Tidak dirancang. Seluruh 25 frame terang; varian gelap untuk ponsel yang dipakai malam hari adalah tahap berikutnya yang jelas dan tidak ada di set ini.</td></tr>
+<tr><td>Mode gelap</td><td data-label="Di panel">Tidak berlaku — layar dinding yang selalu menyala</td><td data-label="Di aplikasi">Tidak dirancang. Seluruh frame terang; varian gelap untuk ponsel yang dipakai malam hari adalah tahap berikutnya yang jelas dan tidak ada di set ini.</td></tr>
 </tbody>
 </table>
 
@@ -266,16 +201,15 @@ footer.site .cta{background:#fff;color:var(--green);padding:13px 22px;border-rad
 </ul>
 
 <h2>Sumber desain</h2>
-<p>Aplikasi selulernya ada dalam satu file Figma — seluruh 25 layar dalam empat alur, dengan frame dikelompokkan menurut alur. Layar panel dibangun langsung di LVGL, mencocokkan warna dan tipografi yang sama dengan tangan; foto-foto di atas adalah perangkat yang sudah dirilis.</p>
+<p>Aplikasi selulernya ada dalam satu file Figma — 32 frame dalam empat alur, dengan frame dikelompokkan menurut alur.</p>
 <p><a href="https://www.figma.com/design/lLYzoJ6J6dJGvzR4LiiV3d/Mobile-Apps-Smart-Home-Asisstant?node-id=304-248" rel="noopener">Buka file Figma — Mobile Apps Smart Home Assistant →</a></p>
 <p>File itu hanya bisa dilihat oleh siapa pun yang punya tautannya. Ia terbuka pada kanvas penuh; keempat alur dibaca dari kiri ke kanan, atas ke bawah, dan setiap frame di set ini ditampilkan di atas.</p>
 <h2>Kesimpulan</h2>
-<p>Setiap keputusan di panel berpangkal pada satu fakta tentang dua orang yang tidak akan pernah membuka aplikasi: layar yang selalu menyala, menu dua tombol, sakelar besar, putusan alih-alih grafik.</p>
-<p>Dan setiap keputusan di aplikasi berpangkal pada fakta sebaliknya — bahwa panel hanya bekerja saat seseorang berdiri di depannya. Aplikasi adalah wujud sistem ini dari luar rumah: kata status yang sama, warna yang sama, urutan yang sama, sehingga kondisi yang dipelajari di dinding terbaca identik di ponsel yang digenggam di suatu antrean.</p>
-<p>Merancang aplikasinya saja akan lebih cepat, dan hasilnya akan jadi aplikasi yang tidak dipakai. Batasan tersulit dalam proyek ini tidak pernah soal sensor atau radio — melainkan merancang untuk orang yang tidak meminta rumah pintar dan tidak menginginkannya. Mereka ingin terasnya kering dan tangkinya penuh. Aplikasi ini ada supaya saya, dan siapa pun yang merawatnya setelah saya, bisa memeriksanya tanpa menjadi orang ketiga yang harus berjalan keluar.</p>
-<p>Antarmukanya adalah bagian yang saya rancang, dan itulah bagian yang menentukan apakah sisa pekerjaan lainnya akan terpakai.</p>
+<p>Keputusan di aplikasi berpangkal pada fakta sebaliknya dari panel: penggunanya tidak selalu berdiri di depan dinding. Aplikasi adalah wujud sistem ini dari luar rumah: kata status yang sama, warna yang sama, urutan yang sama, sehingga kondisi yang dipelajari di dinding terbaca identik di ponsel yang digenggam di suatu antrean.</p>
+<p>Aplikasi ini melengkapi panel tim: panel untuk yang di rumah, aplikasi untuk yang merawat sistem dari jauh. Batasan tersulit dalam proyek ini tidak pernah soal sensor atau radio — melainkan merancang untuk orang yang tidak meminta rumah pintar dan tidak menginginkannya. Mereka ingin terasnya kering dan tangkinya penuh. Aplikasi ini ada supaya saya, dan siapa pun yang merawatnya setelah saya, bisa memeriksanya tanpa menjadi orang ketiga yang harus berjalan keluar.</p>
+<p>Antarmuka aplikasi adalah bagian yang saya rancang, dan itulah bagian yang menentukan apakah sisa pekerjaan lainnya akan terpakai dari jauh.</p>
 <hr />
-</article><div class="tags">UI/UX Design, Embedded UI, Mobile App Design, LVGL, Information Design, ESP32-P4, Figma</div>
+</article><div class="tags">UI/UX Design, Mobile App Design, Information Design, Figma</div>
 <footer class="site"><div class="in">
   <div><div style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px">Ingin cerita lengkapnya?</div>
   <div style="opacity:.85">Senang membicarakannya — bagian yang berhasil maupun yang tidak.</div></div>
